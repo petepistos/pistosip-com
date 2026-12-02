@@ -60,15 +60,60 @@
             <div class="record-label">Pistos Compliance Sentinel (PCS) <span>Sample Risk Assessment record</span></div>
             <p class="record-description">Your risk assessment shows which controls apply, what the evidence supports, and where your team still has work to do.</p>
           </figcaption>
-          <div class="assessment-preview">
-            <img src="assets/pcs-mfa-assessment-3x.webp" width="772" height="307" alt="PCS risk assessment. Control 6.3, multifactor authentication for externally exposed applications, is marked Met. The Microsoft 365 row shows Pass and an Evidence link.">
-            <button class="assessment-evidence-button" type="button" aria-label="Microsoft 365 Evidence" aria-controls="homepage-evidence" aria-expanded="false" hidden>
-              <span class="assessment-pointer" aria-hidden="true">← Click here</span>
-            </button>
+          <div class="assessment-preview record-panel">
+            <div class="assessment-heading">
+              <h2><span>6.3</span> Multifactor authentication for externally exposed applications</h2>
+              <span class="assessment-status">Met</span>
+            </div>
+            <p class="assessment-regulation">Also required by New York State cybersecurity regulation</p>
+            <ul class="assessment-scores" aria-label="Platform scores">
+              <li><strong>23.2 of 25</strong> Microsoft 365</li>
+              <li><strong>22.4 of 25</strong> HawkSoft</li>
+            </ul>
+            <table class="assessment-table" aria-label="Control 6.3 assessment results">
+              <thead><tr><th scope="col">Platform</th><th scope="col">Result</th><th scope="col">Date</th></tr></thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Microsoft 365</th>
+                  <td><span class="assessment-pass">Pass</span>
+                    <button class="assessment-evidence-button" type="button" aria-label="Microsoft 365 Evidence" aria-controls="homepage-evidence" aria-expanded="false" hidden>
+                      Evidence<span class="assessment-pointer" aria-hidden="true">← Click here</span>
+                    </button>
+                  </td>
+                  <td><time datetime="2026-12-01">2026-12-01</time></td>
+                </tr>
+                <tr><th scope="row">HawkSoft</th><td><span class="assessment-pass">Pass</span> · Evidence</td><td><time datetime="2026-12-01">2026-12-01</time></td></tr>
+                <tr><th scope="row">Signed form <span class="assessment-form-note">Line-of-business application access form, question 6</span></th><td><span class="assessment-pass">Pass</span> · Evidence</td><td><time datetime="2026-12-01">2026-12-01</time></td></tr>
+              </tbody>
+            </table>
+            <div class="assessment-requirements">
+              <h3>Applicable NY DFS Part 500 requirements</h3>
+              <ul>
+                <li>500.11(b)(1) Supplier access controls and MFA</li>
+                <li>500.12(a)(2) MFA for remote third-party apps with NPI. 19(a)</li>
+              </ul>
+            </div>
           </div>
-          <div class="homepage-evidence" id="homepage-evidence" hidden>
-            <p class="record-description">Microsoft 365 evidence record</p>
-            <img src="assets/pcs-m365-evidence-record-3x.webp" width="759" height="429" alt="Skopein scan evidence for Northwind Insurance, a test tenant. On November 30, 2026, Microsoft Entra Security Defaults were enabled. All 14 accounts, including both administrator accounts, were registered for MFA. The scan supports the Microsoft 365 portion of Control 6.3.">
+          <div class="homepage-evidence record-panel" id="homepage-evidence" hidden>
+            <h2>Microsoft 365 evidence record</h2>
+            <dl class="evidence-fields">
+              <dt>Organization</dt><dd>Northwind Insurance (test tenant)</dd>
+              <dt>Domain</dt><dd>Identity and Access Management</dd>
+              <dt>Source</dt><dd>Skopein scan of northwindins.onmicrosoft.com</dd>
+              <dt>Scan date</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd>
+              <dt>Result</dt><dd class="assessment-pass">Pass for Microsoft 365</dd>
+            </dl>
+            <h3>Settings found by the scan</h3>
+            <table class="assessment-table" aria-label="Microsoft 365 settings found by the scan">
+              <thead><tr><th scope="col">Setting</th><th scope="col">Value</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Microsoft Entra Security Defaults</th><td>Enabled</td></tr>
+                <tr><th scope="row">Accounts registered for MFA</th><td>14 of 14</td></tr>
+                <tr><th scope="row">Admin accounts registered for MFA</th><td>2 of 2</td></tr>
+              </tbody>
+            </table>
+            <h3>Assessor conclusion</h3>
+            <p>Security Defaults were enabled and all 14 accounts had registered for MFA. The scan supports the Microsoft 365 portion of Control 6.3.</p>
           </div>
         </figure>
       </div>
