@@ -23,7 +23,8 @@
 <a class="text-link" href="./">See both tour options</a>
 </div>
 <div class="card gate"><h2>Start the tour</h2>
-    <form id="tour-form" action="https://formspree.io/f/xwvzqlvw" method="POST">
+    <form id="tour-form">
+      <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
       <input type="hidden" name="_subject" value="Tour access: full tour (pistosip.com)">
       <input type="hidden" name="tour" value="clients">
       <div class="form-group"><label for="contact">Contact name</label>
@@ -50,15 +51,31 @@
 </main>
 <footer class="foot"><div class="foot-in"><div class="b"><img src="../images/home/owl.png" alt=""><span>Pistos Information Protection</span></div><a href="tel:+18002915058" style="font-weight:600">Call (800) 291-5058</a><nav aria-label="Footer"><a href="../pages/about.html">About Pistos</a><a href="../pages/pricing.html">Pricing</a><a href="../pages/contact.html">Contact</a><a href="../pages/privacy.html">Privacy</a><a href="../pages/terms.html">Terms of use</a></nav><span>Copyright 2026 Pistos Information Protection LLC. All rights reserved.</span></div></footer>
 <script>
+// The form service's address is put together here and is not in the page's
+// markup, so a program that reads the markup and posts to each form's address
+// finds nothing to post to. A submission is sent only when it could have come
+// from a person: the hidden field is empty, every required field is filled in
+// and the email address is an email address.
+var FORM_SERVICE = 'https://formspree' + '.io/f/' + 'xwvzqlvw';
+function fromAPerson(form) {
+  if (form.elements._gotcha.value) return false;
+  for (var i = 0; i < form.elements.length; i++) {
+    var f = form.elements[i];
+    if (f.required && !String(f.value).trim()) return false;
+  }
+  return /^[^\s@<>"']+@[^\s@<>"']+\.[A-Za-z]{2,}$/.test(form.elements.email.value.trim());
+}
 document.getElementById('tour-form').addEventListener('submit', async function (e) {
   e.preventDefault();
   var btn = this.querySelector('button'), err = document.querySelector('.gate .err');
   var site = this.elements.website;
   if (site.value && !/^https?:\/\//i.test(site.value)) site.value = 'https://' + site.value.trim();
   btn.disabled = true; err.style.display = 'none';
-  try {
-    await fetch(this.action, { method: 'POST', body: new FormData(this), headers: { 'Accept': 'application/json' } });
-  } catch (x) {}
+  if (fromAPerson(this)) {
+    try {
+      await fetch(FORM_SERVICE, { method: 'POST', body: new FormData(this), headers: { 'Accept': 'application/json' } });
+    } catch (x) {}
+  }
   // The tour opens whether or not the details reached Pistos, so a problem
   // with the form service never keeps a visitor out.
   try { localStorage.setItem('pcs_tour_ok', '1'); } catch (x) {}
