@@ -57,13 +57,12 @@ document.getElementById('tour-form').addEventListener('submit', async function (
   if (site.value && !/^https?:\/\//i.test(site.value)) site.value = 'https://' + site.value.trim();
   btn.disabled = true; err.style.display = 'none';
   try {
-    var res = await fetch(this.action, { method: 'POST', body: new FormData(this), headers: { 'Accept': 'application/json' } });
-    if (!res.ok) throw new Error('send');
-    try { localStorage.setItem('pcs_tour_ok', '1'); } catch (x) {}
-    location.href = 'clients/';
-  } catch (x) {
-    btn.disabled = false; err.style.display = 'block';
-  }
+    await fetch(this.action, { method: 'POST', body: new FormData(this), headers: { 'Accept': 'application/json' } });
+  } catch (x) {}
+  // The tour opens whether or not the details reached Pistos, so a problem
+  // with the form service never keeps a visitor out.
+  try { localStorage.setItem('pcs_tour_ok', '1'); } catch (x) {}
+  location.href = 'clients/';
 });
 </script>
 </body>
