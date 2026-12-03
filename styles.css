@@ -238,7 +238,7 @@ html { scroll-padding-top: var(--site-header-height, 5.2rem); }
   font-weight: 750;
   line-height: 1.2;
   white-space: nowrap;
-  animation: evidence-pointer-blink 1.4s ease-in-out 3;
+  animation: evidence-pointer-blink 1.4s ease-in-out infinite;
 }
 .assessment-evidence-button[aria-expanded="true"] .assessment-pointer { display: none; }
 .homepage-evidence { margin-top: 1.05rem; }
