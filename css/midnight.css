@@ -186,3 +186,15 @@ h2{font-size:clamp(26px,3.2vw,42px);text-wrap:balance}
 .head.has-dd{max-height:none;overflow:visible}
 @media(max-width:640px){.dd{position:static}.dd-list{left:18px;right:18px;max-width:none}}
 .dd-list a[aria-current]{color:var(--gold)}
+
+.card.ai-policy-card {
+  background: #172942;
+  border-color: #31475e;
+  color: #fff;
+}
+.card.ai-policy-card .ico { color: #18a4cc; }
+.card.ai-policy-card p { color: #abd1df; }
+
+.screenshot-link { display: block; cursor: zoom-in; }
+.screenshot-link:focus-visible { outline: 2px solid var(--gold, #ebc77c); outline-offset: 3px; }
+.silk-road-preview { filter: brightness(1.22) contrast(1.05); }

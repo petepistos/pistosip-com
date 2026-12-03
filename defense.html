@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Pistos helps defense contractors define their CMMC Level 2 assessment scope, gather evidence, and track fixes.">
   <title>CMMC 2.0 Assessment Preparation for Defense Contractors | Pistos</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="navigation.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=products-menu">
+  <script src="navigation.js?v=products-menu" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -17,11 +17,18 @@
         <span>Pistos<span class="brand-sub">Information Protection</span></span>
       </a>
       <nav aria-label="Main navigation">
-        <a href="products-and-services.html">Products and Services</a>
+        <details name="header-menu" class="nav-menu">
+          <summary>Products and Services</summary>
+          <div class="nav-menu-links">
+            <a href="pages/pcs.html">Explore PCS</a>
+            <a href="pages/skopein.html">See what Skopein checks</a>
+            <a href="pages/pcs.html#professional-help">Explore virtual CISO services</a>
+          </div>
+        </details>
         <a href="how-pcs-uses-ai.html">How PCS Uses AI</a>
-        <details class="industries-menu">
+        <details name="header-menu" class="nav-menu industries-menu">
           <summary>Industries</summary>
-          <div class="industries-links">
+          <div class="nav-menu-links">
             <a href="insurance.html">Insurance Agencies and Aggregators</a>
             <a href="healthcare.html">Healthcare Providers</a>
             <a href="defense.html">Defense Contractors</a>
@@ -71,7 +78,6 @@
 
     <section class="section services" id="defense-evidence" aria-labelledby="evidence-title">
       <div class="wrap">
-        <p class="eyebrow">Sample Level 2 evidence</p>
         <h2 id="evidence-title">Follow one requirement from the worksheet to the evidence.</h2>
         <p class="example-intro">The sample worksheet shows five NIST SP 800-171 requirements. The multifactor authentication row is an example of how to turn a Yes answer into records someone can review.</p>
         <div class="insurance-example-grid">

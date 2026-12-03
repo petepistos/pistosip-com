@@ -1,6 +1,5 @@
 const header = document.querySelector('.site-header');
-const industries = header.querySelector('.industries-menu');
-const toggle = industries.querySelector('summary');
+const menus = [...header.querySelectorAll('.nav-menu')];
 
 new ResizeObserver(() => {
   document.documentElement.style.setProperty(
@@ -10,14 +9,17 @@ new ResizeObserver(() => {
 }).observe(header);
 
 document.addEventListener('click', (event) => {
-  if (!industries.contains(event.target) || event.target.closest('.industries-links a')) {
-    industries.open = false;
+  for (const menu of menus) {
+    if (!menu.contains(event.target) || event.target.closest('.nav-menu-links a')) {
+      menu.open = false;
+    }
   }
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && industries.open) {
-    industries.open = false;
-    toggle.focus();
+  const openMenu = menus.find((menu) => menu.open);
+  if (event.key === 'Escape' && openMenu) {
+    openMenu.open = false;
+    openMenu.querySelector('summary').focus();
   }
 });
