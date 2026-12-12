@@ -33,7 +33,7 @@ const NAV = `
     <a class="mn-l" href="${base}index.html#who">Who PCS serves</a>
     <a class="mn-l" href="${base}pages/insights.html">Published work</a>
     <a class="mn-l" href="${base}pages/pricing.html">Pricing</a>
-    <a class="mn-l" href="https://app.pistosip.com">Client sign-in</a>
+    <a class="mn-l" href="https://tier1.pistosip.com/static/login.html">Client sign-in</a>
     <a class="mn-btn" href="https://demo.pistosip.com/try">Start your free 14-day test drive</a>
   </nav>
 </div></header>`;
