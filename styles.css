@@ -196,6 +196,8 @@ html { scroll-padding-top: var(--site-header-height, 5.2rem); }
 .industry-menu-group a { padding-left: 1.35rem; }
 .nav-menu-links { max-height: min(25rem, 60vh); }
 .nav-menu-links a { overflow-wrap: anywhere; }
+/* The first menu is a list of product and service names. */
+.nav-menu:first-of-type .nav-menu-links a { font-weight: 600; }
 
 .homepage-video { max-width: 58rem; margin-inline: auto; }
 .homepage-video h2 { margin: 0 0 1rem; }
