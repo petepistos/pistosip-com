@@ -228,6 +228,7 @@ html { scroll-padding-top: var(--site-header-height, 5.2rem); }
 .control-rules li { margin: 0 0 .25rem; color: #1d4e9e; }
 .control-met.not-met { background: #b91c1c; }
 .control-record .failed, .control-record .fix-late { color: #b3261e; }
+.control-record .date { white-space: nowrap; }
 .control-record .fix-links { color: #1d4e9e; }
 .control-record .fix-late { margin: .15rem 0 .9rem; }
 .control-rules code { white-space: nowrap; color: #4a5a6b; font: 400 .82rem ui-monospace, Consolas, monospace; }
