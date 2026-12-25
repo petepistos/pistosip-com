@@ -15,8 +15,11 @@
   const line = (cls, d, color, width = 2.5) => `<path class="${cls}" d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>`;
   const words = (x, y, text, size = 16, fill = PAPER, more = '') => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${more}>${text}</text>`;
   const mid = 'text-anchor="middle"';
-  const core = (x, y) => at(x, y, g('core', `${dot(0, 0, 34, '#0e2138')}${dot(0, 0, 34, 'none', `class="ring" stroke="${GOLD}" stroke-width="3" stroke-dasharray="10 9"`)}<path class="spark" d="M0-20 5-5 20 0 5 5 0 20-5 5-20 0-5-5Z" fill="${GOLD}"/>`));
-  const person = (cls, x, y, color, a, b) => at(x, y, g(cls, `${dot(0, -14, 11, color)}<path d="M-20 18a20 20 0 0 1 40 0Z" fill="${color}"/>`) + words(0, 38, a, 15, PAPER, mid) + (b ? words(0, 55, b, 15, PAPER, mid) : ''));
+  const BOLD = 'font-weight="700"', SOFT = '#a9bcd0';
+  // A fixed length keeps each highlighted word in its place in every font.
+  const fit = (x, y, text, length, more = '') => `<text x="${x}" y="${y}" font-size="14" fill="${INK}" textLength="${length}" lengthAdjust="spacingAndGlyphs" ${more}>${text}</text>`;
+  // Each HIPAA requirement in the regulation scene, and the control that supports the requirement.
+  const PAIRS = [[0, 1], [1, 3], [2, 2], [3, 0]];
   const range = (n) => [...Array(n).keys()];
 
   // ---------- movements ----------
@@ -26,169 +29,159 @@
   const pop = [{ opacity: 0, transform: 'scale(.2)' }, { opacity: 1, transform: 'scale(1.15)', offset: .7 }, { opacity: 1, transform: 'scale(1)' }];
   const draw = [{ strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: .97, opacity: 1, offset: .03 }, { strokeDashoffset: 0, opacity: 1 }];
   const wipe = [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }];
-  const fly = (x, y, s = .3) => [{ opacity: 1, transform: 'none' }, { opacity: 1, offset: .8 }, { opacity: 0, transform: `translate(${x}px, ${y}px) scale(${s})` }];
-  const spin = [{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }];
   const beat = [{ transform: 'scale(1)' }, { transform: 'scale(1.28)' }, { transform: 'scale(1)' }];
 
   // ---------- scenes ----------
   const scenes = {
     policy: {
-      title: 'PCS turns three facts about a company into a written access control policy.',
+      title: 'The company profile shows Microsoft 365 as the email platform. Control 6.3 requires multifactor authentication, so PCS writes that requirement for Microsoft 365 into the access control policy.',
       art: () => {
-        const facts = ['Insurance agency', '42 employees', 'Microsoft 365'];
-        return box(14, 62, 168, 172, 10, PANEL, `stroke="${LINE}"`) + words(28, 90, 'Company profile', 16, GOLD, 'font-weight="700"') +
-          facts.map((f, i) => at(28, 104 + i * 42, box(0, 0, 140, 32, 6, '#23405f') + words(9, 21, f, 14.5)) +
-            at(28, 104 + i * 42, g(`copy${i}`, box(0, 0, 140, 32, 6, GOLD) + words(9, 21, f, 14.5, INK)))).join('') +
-          core(236, 150) +
-          g('doc', box(292, 22, 174, 256, 6, PAPER) + words(308, 52, 'Access control', 17, INK, 'font-weight="700"') + words(308, 73, 'policy', 17, INK, 'font-weight="700"')) +
-          range(8).map((i) => box(308, 90 + i * 18, [138, 122, 142, 96, 138, 130, 142, 74][i], 8, 4, [1, 4, 6].includes(i) ? GOLD : '#b9c7d5', `class="ln${i}"`)).join('') +
-          at(308, 92, g('pen', `<path d="M0 6 22-20l9 7L9 13l-12 4Z" fill="${BLUE}" stroke="${INK}"/>`)) +
-          at(430, 246, g('seal', dot(0, 0, 25, GOLD) + line('tick', 'M-11 0-3 9 12-9', INK, 5)));
+        const facts = [['Industry', 'Insurance agency'], ['IT provider', 'Bay IT Services'], ['Email platform', 'Microsoft 365']];
+        return box(14, 14, 186, 192, 8, PANEL, `stroke="${LINE}"`) + words(26, 38, 'Company profile', 16, GOLD, BOLD) +
+          facts.map(([a, b], i) => at(24, 48 + i * 51, box(0, 0, 166, 45, 6, '#23405f') + (i ? g(`pick${i}`, box(0, 0, 166, 45, 6, 'none', `stroke="${GOLD}" stroke-width="2.5"`)) : '') + words(10, 17, a, 13, SOFT) + words(10, 36, b, 15.5, PAPER, BOLD))).join('') +
+          line('down', 'M107 195V226', GOLD, 2.5) +
+          at(14, 226, g('rule', box(0, 0, 186, 60, 8, '#0b1829', `stroke="${GOLD}" stroke-width="2"`) + words(12, 23, 'Control 6.3 requires', 14, GOLD, BOLD) + words(12, 44, 'multifactor authentication', 13.5))) +
+          line('over', 'M200 256C222 256 212 112 236 112', GOLD, 2.5) +
+          g('doc', box(236, 14, 230, 272, 6, PAPER) + words(250, 39, 'Access control policy', 17, INK, BOLD) + words(250, 57, 'Harbor Light Insurance Agency', 13, '#55697d')) +
+          g('a1', fit(250, 88, 'The agency requires multifactor', 200)) + g('a2', fit(250, 109, 'authentication for every', 154)) +
+          g('a3', box(248, 116, 98, 20, 4, GOLD) + fit(252, 131, 'Microsoft 365', 90, BOLD)) + g('a4', fit(352, 131, 'account.', 54)) +
+          g('a5', words(250, 152, 'Supports control 6.3', 13, '#1e5186', BOLD)) +
+          g('b1', box(248, 171, 106, 20, 4, GOLD) + fit(252, 186, 'Bay IT Services', 98, BOLD)) + g('b2', fit(360, 186, 'removes access', 94)) + g('b3', fit(250, 207, 'on the day a person leaves.', 176)) +
+          g('b4', words(250, 228, 'Supports control 6.2', 13, '#1e5186', BOLD)) +
+          [['Bay IT Services', 1, 98], ['Microsoft 365', 2, 90]].map(([t, i, w]) => at(30, 68 + i * 51, g(`send${i}`, box(0, 0, w + 8, 20, 4, GOLD) + fit(4, 15, t, w, BOLD)))).join('') +
+          at(262, 263, g('seal', dot(0, 0, 12, GREEN) + line('tick', 'M-5 0-1 5 6-5', PAPER, 3))) + g('signed', words(281, 268, 'Approved by management', 13.5, '#1f7a55', BOLD));
       },
       moves: () => [
-        ['.core', pop, 300, 700], ['.ring', spin, 300, 5600, 'linear'],
-        ...range(3).flatMap((i) => [[`.copy${i}`, show, 900 + i * 420, 200], [`.copy${i}`, fly(138, 30 - i * 42), 1150 + i * 420, 850, 'ease-in']]),
-        ['.spark', beat, 1900, 500], ['.spark', beat, 2350, 500], ['.spark', beat, 2800, 500],
-        ['.doc', [{ opacity: 0, transform: 'translate(-60px, 20px) scale(.5)' }, { opacity: 1, transform: 'none' }], 3000, 900],
-        ...range(8).map((i) => [`.ln${i}`, wipe, 3900 + i * 330, 330, 'linear']),
-        ['.pen', show, 3700, 200],
-        ['.pen', range(8).flatMap((i) => [{ transform: `translate(0, ${i * 18}px)`, offset: i / 8 }, { transform: `translate(${[138, 122, 142, 96, 138, 130, 142, 74][i]}px, ${i * 18}px)`, offset: (i + .9) / 8 }]).concat({ transform: 'translate(74px, 126px)', offset: 1 }), 3900, 2640, 'linear'],
-        ['.pen', hide, 6600, 300],
-        ['.seal', [{ opacity: 0, transform: 'scale(3) rotate(-40deg)' }, { opacity: 1, transform: 'scale(1) rotate(0)' }], 7100, 500, 'ease-in'], ['.tick', draw, 7600, 450],
-      ],
-      says: [[0, 'PCS reads the company profile.'], [2900, 'AI drafts a policy that reflects how the company works.'], [6900, 'Management reviews the policy and approves it.']],
-      end: 8600,
+        ['.pick2', show, 700, 300], ['.down', draw, 3300, 600], ['.rule', rise, 3800, 500],
+        ['.over', draw, 6900, 600], ['.a1', wipe, 7300, 700, 'linear'], ['.a2', wipe, 8000, 550, 'linear'],
+        ['.send2', show, 7600, 150], ['.send2', [{ transform: 'none' }, { transform: 'translate(218px, -54px)' }], 7800, 1000], ['.a3', show, 8800, 100], ['.send2', hide, 8850, 100], ['.a4', wipe, 8950, 250, 'linear'], ['.a5', rise, 9300, 400],
+        ['.pick2', hide, 10700, 300], ['.pick1', show, 10700, 300], ['.send1', show, 10900, 150], ['.send1', [{ transform: 'none' }, { transform: 'translate(218px, 52px)' }], 11100, 900], ['.b1', show, 12000, 100], ['.send1', hide, 12050, 100],
+        ['.b2', wipe, 12150, 400, 'linear'], ['.b3', wipe, 12550, 500, 'linear'], ['.b4', rise, 13100, 400],
+        ['.seal', pop, 14700, 500], ['.tick', draw, 15100, 350], ['.signed', wipe, 15100, 500]],
+      says: [[0, 'The company profile shows that Harbor Light Insurance Agency uses Microsoft 365 for email.'], [3200, 'People can reach Microsoft 365 over the internet, so control 6.3 requires multifactor authentication.'], [6900, 'AI writes the requirement into the access control policy and names Microsoft 365.'], [10600, 'AI also names the IT provider that removes access when a person leaves.'], [14500, 'Management reviews the policy and approves it.']],
+      end: 16400,
     },
 
     evidence: {
-      title: 'A scan reads three systems and links each dated result to one control.',
-      art: () => {
-        const ys = [52, 150, 248];
-        const icon = [
-          `<rect x="-25" y="-19" width="50" height="32" rx="4" fill="none" stroke="${BLUE}" stroke-width="3"/><path d="M-34 20h68" stroke="${BLUE}" stroke-width="4" stroke-linecap="round"/>`,
-          `<path d="M-20 16h40a13 13 0 0 0 2-26 20 20 0 0 0-38-4 15 15 0 0 0-4 30Z" fill="none" stroke="${BLUE}" stroke-width="3"/>`,
-          range(3).map((i) => `<rect x="-24" y="${-24 + i * 16}" width="48" height="13" rx="3" fill="none" stroke="${BLUE}" stroke-width="3"/>`).join('')];
-        return ys.map((y, i) => at(58, y, g(`sys${i}`, icon[i]))).join('') +
-          `<defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${GOLD}" stop-opacity="0"/><stop offset="1" stop-color="${GOLD}" stop-opacity=".55"/></linearGradient></defs>` +
-          g('beam', `<rect x="8" y="-46" width="100" height="46" fill="url(#beam)"/><rect x="8" y="-2" width="100" height="3" fill="${GOLD}"/>`) +
-          ys.map((y, i) => line(`path${i}`, `M112 ${y}C220 ${y} 250 150 342 150`, LINE, 2)).join('') +
-          ys.map((y, i) => at(122, y - 20, g(`card${i}`, box(0, 0, 108, 40, 6, PAPER) + dot(17, 20, 7, GREEN) + words(32, 26, `9:1${4 + i} AM`, 16, INK, 'font-weight="700"')))).join('') +
-          at(396, 142, dot(0, 0, 52, PANEL, `stroke="${LINE}" stroke-width="7"`) +
-            range(3).map((i) => `<path class="arc${i}" d="${['M0-52A52 52 0 0 1 45 26', 'M45 26A52 52 0 0 1-45 26', 'M-45 26A52 52 0 0 1 0-52'][i]}" fill="none" stroke="${GREEN}" stroke-width="7" pathLength="1"/>`).join('') +
-            g('lock', `<rect x="-17" y="-5" width="34" height="27" rx="5" fill="${GOLD}"/><path d="M-10-5v-8a10 10 0 0 1 20 0v8" fill="none" stroke="${GOLD}" stroke-width="5"/>`) + g('met', line('tick', 'M-20 2-5 18 22-15', GREEN, 8))) +
-          words(396, 222, 'Multifactor', 16, PAPER, mid) + words(396, 241, 'authentication', 16, PAPER, mid) + g('verdict', words(396, 268, 'Met', 21, GREEN, `${mid} font-weight="700"`));
-      },
+      title: 'Scopein reads the multifactor authentication setting in Microsoft 365. PCS links the dated result to control 6.3, and the control changes from Not checked to Met.',
+      art: () => box(14, 14, 200, 184, 8, PANEL, `stroke="${LINE}"`) +
+        `<path d="M32 47h22a8 8 0 0 0 1-16 12 12 0 0 0-23-2 9 9 0 0 0 0 18Z" fill="none" stroke="${BLUE}" stroke-width="2.5"/>` + words(70, 43, 'Microsoft 365', 16, PAPER, BOLD) +
+        words(26, 78, 'Sign-in policy', 13, SOFT) + words(26, 97, 'Multifactor authentication', 13.8, PAPER, BOLD) +
+        [['State', 'Enabled', 112], ['Users', 'All users', 152]].map(([a, b, y], i) => box(24, y, 180, 34, 6, '#23405f') + g(`read${i}`, box(24, y, 180, 34, 6, 'none', `stroke="${GOLD}" stroke-width="2.5"`)) + words(34, y + 22, a, 14, SOFT) + words(96, y + 22, b, 15, PAPER, BOLD)).join('') +
+        `<defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${GOLD}" stop-opacity="0"/><stop offset="1" stop-color="${GOLD}" stop-opacity=".5"/></linearGradient><clipPath id="tenant"><rect x="14" y="14" width="200" height="184" rx="8"/></clipPath></defs>` +
+        `<g clip-path="url(#tenant)">${g('beam', `<rect x="14" y="-40" width="200" height="40" fill="url(#beam)"/><rect x="14" y="-2" width="200" height="3" fill="${GOLD}"/>`)}</g>` +
+        line('out', 'M214 106H248', GOLD, 2.5) +
+        g('result', box(248, 14, 218, 184, 6, PAPER) + words(262, 39, 'Scan result', 17, INK, BOLD)) +
+        [['Setting', 'Multifactor', 'authentication', 64], ['Value found', 'Enabled for all users', '', 108], ['Checked', 'December 25', 'at 9:14 AM', 146]].map(([a, b, c, y], i) => g(`fact${i}`, words(262, y, a, 13, '#55697d') + words(346, y, i === 1 ? 'Enabled' : b, 14, INK, BOLD) + words(346, y + 17, i === 1 ? 'for all users' : c, 14, INK, BOLD))).join('') +
+        g('passed', box(262, 172, 58, 19, 9.5, '#1f7a55') + words(291, 186, 'Pass', 13, PAPER, `${mid} ${BOLD}`)) +
+        line('drop', 'M357 198V222', GOLD, 2.5) +
+        box(14, 222, 452, 64, 8, PANEL, `stroke="${LINE}"`) + words(28, 247, 'Control 6.3', 14, GOLD, BOLD) + words(28, 270, 'Multifactor authentication', 15.5, PAPER, BOLD) +
+        g('before', box(362, 232, 92, 24, 12, '#40546b') + words(408, 249, 'Not checked', 13, PAPER, mid)) + g('after', box(362, 232, 92, 24, 12, GREEN) + words(408, 249, 'Met', 15, INK, `${mid} ${BOLD}`)) +
+        g('proof', words(454, 275, 'View the evidence', 13.5, BLUE, 'text-anchor="end" text-decoration="underline"')),
       moves: () => [
-        ['.beam', [{ transform: 'translateY(10px)' }, { transform: 'translateY(300px)' }], 300, 2700, 'linear'], ['.beam', show, 100, 200], ['.beam', hide, 2900, 300],
-        ...range(3).flatMap((i) => [
-          [`.sys${i}`, beat, 700 + i * 900, 600], [`.card${i}`, pop, 1000 + i * 900, 500], [`.path${i}`, draw, 3300 + i * 700, 700],
-          [`.card${i}`, fly(220, 98 - i * 98, .25), 3700 + i * 700, 1000, 'ease-in'], [`.arc${i}`, draw, 4650 + i * 700, 500]]),
-        ['.lock', beat, 6300, 500], ['.lock', hide, 6800, 300], ['.tick', draw, 7000, 500], ['.verdict', pop, 7300, 500]],
-      says: [[0, 'You run a check when you need a current answer.'], [3200, 'PCS stamps each result with the time and links it to the control it supports.'], [6700, 'The control now has current evidence behind it.']],
-      end: 8500,
+        ['.beam', show, 700, 200], ['.beam', [{ transform: 'translateY(14px)' }, { transform: 'translateY(200px)' }], 700, 2700, 'linear'], ['.beam', hide, 3400, 200],
+        ['.read0', show, 2100, 200], ['.read1', show, 2750, 200],
+        ['.out', draw, 3700, 500], ['.result', rise, 4000, 500], ...range(3).map((i) => [`.fact${i}`, rise, 4600 + i * 750, 400]), ['.passed', pop, 6900, 450],
+        ['.drop', draw, 7900, 700], ['.before', hide, 10800, 250], ['.after', pop, 11000, 500], ['.proof', show, 11700, 400], ['.proof', beat, 12200, 500]],
+      says: [[0, 'You check the sign-in policy in Microsoft 365 when you need a current answer.'], [3700, 'Scopein reads the setting and records the value, the date, and the time.'], [7800, 'PCS links the result to control 6.3, which requires multifactor authentication.'], [10800, 'The control now shows Met, and you can open the evidence behind the answer.']],
+      end: 13000,
     },
 
     fix: {
-      title: 'PCS writes a fix for a failed check, assigns the fix, and verifies the repair with a new scan.',
-      art: () => {
-        const shield = 'M0-72C24-54 46-50 62-50V0C62 40 34 66 0 82-34 66-62 40-62 0V-50C-46-50-24-54 0-72Z';
-        return at(92, 128, g('shield', `<path class="bad" d="${shield}" fill="#4a2730" stroke="${RED}" stroke-width="5"/><path class="good" d="${shield}" fill="#17493c" stroke="${GREEN}" stroke-width="5"/>`) +
-          line('crack', 'M4-60-10-26 14-8-8 18 12 40 0 70', RED, 5) + line('tick', 'M-28 4-8 26 30-20', GREEN, 10) +
-          g('scan', `<rect x="-78" y="-30" width="156" height="30" fill="${GOLD}" opacity=".28"/><rect x="-78" y="-2" width="156" height="4" fill="${GOLD}"/>`)) +
-          g('failed', words(92, 246, 'Check failed', 17, RED, `${mid} font-weight="700"`)) + g('verified', words(92, 246, 'Fix verified', 17, GREEN, `${mid} font-weight="700"`)) +
-          g('term', box(190, 18, 276, 134, 8, '#07111e', `stroke="${LINE}"`) + dot(206, 34, 4, RED) + dot(219, 34, 4, AMBER) + dot(232, 34, 4, GREEN)) +
-          ['# turn off remote management', 'disable-psremoting -force', 'stop-service winrm -force', 'get-service winrm'].map((s, i) => `<text class="code${i} mono" x="204" y="${64 + i * 23}" font-size="14.5" fill="${i ? PAPER : '#a9bcd0'}">${s}</text>`).join('') +
-          person('it', 254, 210, BLUE, 'IT specialist') + person('own', 398, 210, '#6f88a3', 'Business owner') +
-          at(326, 150, g('task', box(-19, -19, 38, 38, 8, GOLD) + `<path d="M-9 9 3-3m-1-7a8 8 0 0 0 9 9l-5-1-3-3Z" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/>`)) +
-          at(278, 186, g('done', dot(0, 0, 12, GREEN) + line('ok', 'M-5 0-1 5 6-5', PAPER, 3)));
-      },
+      title: 'A scan finds a laptop without disk encryption. PCS writes the script, assigns the fix to the IT provider with a due date, and marks the fix verified after a new scan passes.',
+      art: () => box(14, 14, 166, 160, 8, PANEL, `stroke="${LINE}"`) +
+        `<rect x="62" y="28" width="70" height="46" rx="5" fill="none" stroke="${BLUE}" stroke-width="3"/><path d="M50 82h94" stroke="${BLUE}" stroke-width="5" stroke-linecap="round"/>` +
+        at(97, 52, g('unlocked', `<rect x="-9" y="-3" width="18" height="15" rx="3" fill="${RED}"/><path d="M-6-3v-5a6 6 0 0 1 11-3" fill="none" stroke="${RED}" stroke-width="3"/>`) + g('locked', `<rect x="-9" y="-3" width="18" height="15" rx="3" fill="${GREEN}"/><path d="M-6-3v-5a6 6 0 0 1 12 0v5" fill="none" stroke="${GREEN}" stroke-width="3"/>`)) +
+        words(97, 107, 'LAPTOP-07', 15.5, PAPER, `${mid} ${BOLD}`) + words(97, 128, 'Disk encryption', 14, SOFT, mid) +
+        g('off', box(62, 138, 70, 24, 12, RED) + words(97, 155, 'Off', 15, INK, `${mid} ${BOLD}`)) + g('on', box(62, 138, 70, 24, 12, GREEN) + words(97, 155, 'On', 15, INK, `${mid} ${BOLD}`)) +
+        `<clipPath id="laptop"><rect x="14" y="14" width="166" height="160" rx="8"/></clipPath><g clip-path="url(#laptop)">${g('scan', `<rect x="14" y="-26" width="166" height="26" fill="${GOLD}" opacity=".28"/><rect x="14" y="-2" width="166" height="3" fill="${GOLD}"/>`)}</g>` +
+        g('term', box(196, 14, 270, 160, 8, '#07111e', `stroke="${LINE}"`) + dot(212, 30, 4, RED) + dot(225, 30, 4, AMBER) + dot(238, 30, 4, GREEN)) +
+        ['# encrypt the drive', 'enable-bitlocker c: `', '  -tpmprotector `', '  -encryptionmethod xtsaes256'].map((s, i) => `<text class="code${i} mono" xml:space="preserve" x="209" y="${62 + i * 28}" font-size="13.5" fill="${i ? PAPER : '#a9bcd0'}">${s}</text>`).join('') +
+        g('item', box(14, 190, 452, 96, 8, PANEL, `stroke="${LINE}"`) + words(28, 213, 'Encrypt the disk on LAPTOP-07', 15.5, PAPER, BOLD)) +
+        g('rated', box(374, 198, 80, 22, 11, RED) + words(414, 214, 'Critical', 14, INK, `${mid} ${BOLD}`)) +
+        g('who', words(28, 235, 'Owner:', 14, SOFT) + words(79, 235, 'Bay IT Services', 14.5, GOLD, BOLD)) + g('due', words(226, 235, 'Due:', 14, SOFT) + words(260, 235, 'in 7 days', 14.5, GOLD, BOLD)) +
+        [['Not started', 28, RED], ['Awaiting verification', 146, AMBER], ['Verified', 330, GREEN]].map(([t, x, c], i) => at(x, 250, g('item', box(0, 0, [104, 170, 124][i], 25, 12.5, '#23405f') + words([52, 85, 62][i], 17.5, t, 14, PAPER, mid)) + g(`st${i}`, box(0, 0, [104, 170, 124][i], 25, 12.5, c) + words([52, 85, 62][i], 17.5, t, 14, INK, `${mid} ${BOLD}`)))).join(''),
       moves: () => [
-        ['.good', [{ opacity: 0 }, { opacity: 0 }], 0, 10], ['.scan', [{ opacity: 0 }, { opacity: 0 }], 0, 10], ['.verified', [{ opacity: 0 }, { opacity: 0 }], 0, 10],
-        ['.shield', [{ transform: 'none' }, { transform: 'translateX(-7px)' }, { transform: 'translateX(7px)' }, { transform: 'translateX(-5px)' }, { transform: 'none' }], 500, 500], ['.crack', draw, 500, 500], ['.failed', pop, 900, 500],
-        ['.term', rise, 1700, 500], ...range(4).map((i) => [`.code${i}`, wipe, 2250 + i * 560, 520, 'steps(24)']),
-        ['.task', pop, 4700, 500], ['.task', [{ transform: 'none' }, { transform: 'translate(-40px, -34px)', offset: .4 }, { transform: 'translate(-72px, 40px) scale(.75)' }], 5300, 900], ['.it', beat, 6100, 500], ['.done', pop, 6700, 400], ['.ok', draw, 7000, 300],
-        ['.scan', show, 7500, 150], ['.scan', [{ transform: 'translateY(-62px)' }, { transform: 'translateY(92px)' }], 7500, 1300, 'linear'], ['.scan', hide, 8750, 200],
-        ['.crack', hide, 8500, 400], ['.good', show, 8500, 500], ['.failed', hide, 8500, 200], ['.verified', pop, 8800, 500], ['.tick', draw, 8900, 500]],
-      says: [[0, 'A scan finds a control weakness.'], [1700, 'PCS writes the remediation script.'], [4700, 'PCS assigns the fix to the person responsible.'], [7400, 'A new scan verifies that the fix worked.']],
-      end: 10200,
+        ['.scan', show, 300, 150], ['.scan', [{ transform: 'translateY(14px)' }, { transform: 'translateY(174px)' }], 300, 1500, 'linear'], ['.scan', hide, 1800, 150], ['.off', pop, 1700, 500], ['.unlocked', beat, 2100, 600],
+        ['.term', rise, 4200, 450], ...range(4).map((i) => [`.code${i}`, wipe, 4700 + i * 560, 520, 'steps(24)']),
+        ['.item', rise, 8000, 500], ['.rated', pop, 8500, 400], ['.st0', show, 8700, 300], ['.who', wipe, 9200, 500], ['.due', wipe, 9900, 500],
+        ['.unlocked', hide, 12500, 200], ['.locked', pop, 12600, 450], ['.off', hide, 12500, 200], ['.on', pop, 12600, 450], ['.st0', hide, 13100, 300], ['.st1', show, 13100, 300],
+        ['.scan', show, 15300, 150], ['.scan', [{ transform: 'translateY(14px)' }, { transform: 'translateY(174px)' }], 15300, 1500, 'linear'], ['.scan', hide, 16800, 150], ['.st1', hide, 16900, 300], ['.st2', pop, 16900, 500]],
+      says: [[0, 'A scan finds that LAPTOP-07 is not encrypted, so a thief could read the files on the laptop.'], [4100, 'PCS writes the script that turns on disk encryption.'], [7900, 'PCS assigns the fix to Bay IT Services and sets a due date from the risk rating.'], [12200, 'Bay IT Services runs the script, and the fix waits for verification.'], [15200, 'A new scan finds that encryption is on, and PCS records the fix as verified.']],
+      end: 18200,
     },
 
     media: {
-      title: 'PCS creates a training video about phishing and a report for management.',
+      title: 'A training video points out three warning signs in a sample phishing email. A management report then shows what is in place, what remains open, and who is responsible.',
       art: () => {
-        const holes = range(16).map((i) => box(-20 + i * 26, 0, 13, 9, 2, '#0b1829')).join('');
-        return g('film', box(14, 34, 236, 206, 6, '#2a425e')) +
-          `<clipPath id="reel"><rect x="14" y="34" width="236" height="206" rx="6"/></clipPath><clipPath id="screen"><rect x="24" y="56" width="216" height="162" rx="3"/></clipPath>` +
-          `<g clip-path="url(#reel)">${at(14, 40, g('holes', holes))}${at(14, 225, g('holes', holes))}</g>` +
-          `<g clip-path="url(#screen)">${box(24, 56, 216, 162, 3, '#0e3350')}${box(24, 190, 216, 30, 0, '#0a2438')}` +
-          at(78, 172, g('hero', `${dot(0, -26, 13, '#f1cfa8')}<path d="M-19 20a19 27 0 0 1 38 0Z" fill="${BLUE}"/>`)) +
-          at(116, 160, g('guard', `<path d="M0-26C9-20 17-19 23-19V0C23 14 12 23 0 28-12 23-23 14-23 0V-19C-17-19-9-20 0-26Z" fill="${GREEN}"/>${line('tick', 'M-10 1-3 9 11-7', PAPER, 4)}`)) +
-          at(182, 60, g('bait', `<path d="M0-60V48a13 13 0 0 0 26 0" fill="none" stroke="#c9d6e2" stroke-width="3.5"/><g transform="translate(0 56)"><rect x="-26" y="-4" width="44" height="30" rx="3" fill="${PAPER}"/><path d="M-26-3-4 14 18-3" fill="none" stroke="${RED}" stroke-width="3"/></g>`)) +
-          `</g>` + at(132, 137, g('play', dot(0, 0, 32, GOLD) + `<path d="M-9-15 17 0-9 15Z" fill="${INK}"/>`)) +
-          box(24, 252, 216, 7, 3.5, '#2a425e') + box(24, 252, 216, 7, 3.5, GOLD, 'class="time"') +
-          g('page', box(282, 20, 184, 258, 6, PAPER) + words(298, 50, 'Management', 17, INK, 'font-weight="700"') + words(298, 71, 'report', 17, INK, 'font-weight="700"')) +
-          g('s1', words(298, 104, 'In place', 15, INK)) + box(298, 112, 148, 13, 4, '#2f9367', 'class="bar1"') +
-          g('s2', words(298, 152, 'Still open', 15, INK)) + box(298, 160, 62, 13, 4, '#d98a24', 'class="bar2"') +
-          g('s3', words(298, 200, 'Person responsible', 15, INK)) +
-          range(3).map((i) => at(314 + i * 38, 232, g(`who${i}`, dot(0, -8, 8, [`#1e5186`, '#bd9650', '#43566b'][i]) + `<path d="M-14 16a14 14 0 0 1 28 0Z" fill="${['#1e5186', '#bd9650', '#43566b'][i]}"/>`))).join('');
+        const signs = [['The address uses a', 'zero for the letter o.'], ['The message creates', 'false urgency.'], ['The link opens an', 'unknown website.']];
+        const rows = [['Phishing training', '38 of 42 staff completed', 100], ['Multifactor authentication', 'In place', 158], ['Disk encryption', 'LAPTOP-07 remains open', 206]];
+        return g('video', box(14, 14, 452, 272, 8, '#0a1626', `stroke="${LINE}"`) + words(28, 38, 'Training video: Recognize a phishing email', 15, GOLD, BOLD) +
+          box(28, 52, 232, 192, 6, PAPER) + words(42, 76, 'From: IT Help Desk', 14, INK, BOLD) + words(42, 96, 'help@harb0rlight.example', 14, '#43566b') + `<path d="M42 108h204" stroke="#c9d6e2" stroke-width="1.5"/>` +
+          words(42, 132, 'Your password expires today.', 14, INK, BOLD) + words(42, 152, 'Sign in now to keep your access.', 13, INK) + box(42, 166, 104, 30, 5, '#1e5186') + words(94, 186, 'Sign in', 14.5, PAPER, `${mid} ${BOLD}`) +
+          box(28, 262, 424, 7, 3.5, '#2a425e') + box(28, 262, 424, 7, 3.5, GOLD, 'class="time"') +
+          [[36, 82, 190, 20], [36, 116, 216, 22], [36, 161, 116, 40]].map(([x, y, w, h], i) => g(`ring${i}`, box(x, y, w, h, 6, 'none', `stroke="${RED}" stroke-width="3"`))).join('') +
+          signs.map(([a, b], i) => at(268, 52 + i * 66, g(`sign${i}`, box(0, 0, 186, 58, 6, '#23405f') + dot(18, 29, 12, GOLD) + words(18, 34.5, i + 1, 15, INK, `${mid} ${BOLD}`) + words(36, 25, a, 13.8) + words(36, 44, b, 13.8)))).join('') +
+          at(144, 222, g('report', box(-104, -15, 208, 30, 6, '#1f7a55') + words(0, 5, 'Reported to the IT provider', 14.5, PAPER, `${mid} ${BOLD}`)))) +
+          g('page', box(40, 14, 400, 272, 6, PAPER) + words(60, 43, 'Management report', 19, INK, BOLD) + words(60, 63, 'Harbor Light Insurance Agency', 14, '#55697d') + `<path d="M60 74h360" stroke="${GOLD}" stroke-width="2.5"/>`) +
+          rows.map(([a, b, y], i) => g(`row${i}`, words(60, y, a, 15, INK) + words(420, y, b, 15, ['#1e5186', '#1f7a55', '#a4481c'][i], `text-anchor="end" ${BOLD}`))).join('') +
+          g('track', box(60, 112, 360, 12, 6, '#dbe4ec')) + box(60, 112, 326, 12, 6, '#1e5186', 'class="bar"') + g('row1', `<path d="M60 176h360" stroke="#dbe4ec" stroke-width="1.5"/>`) +
+          g('named', box(60, 222, 360, 48, 6, '#fdf3dc', `stroke="${GOLD}" stroke-width="2"`) + words(74, 242, 'Bay IT Services is responsible for the fix.', 14.5, INK, BOLD) + words(74, 261, 'The fix is due on January 1.', 14.5, INK));
       },
       moves: () => [
-        ['.film', rise, 0, 500], ['.holes', [{ transform: 'none' }, { transform: 'translateX(-26px)' }], 900, 420, 'linear', 12],
-        ['.play', beat, 300, 500], ['.play', [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(2.2)' }], 800, 400],
-        ['.time', wipe, 900, 5000, 'linear'], ['.hero', [{ transform: 'translateX(-70px)' }, { transform: 'none' }], 900, 900],
-        ['.bait', [{ transform: 'translateY(-150px)' }, { transform: 'none' }], 1500, 1100], ['.bait', [{ transform: 'none' }, { transform: 'translateX(-34px)' }], 2700, 700],
-        ['.guard', pop, 3300, 450], ['.tick', draw, 3700, 350], ['.bait', [{ transform: 'translateX(-34px)' }, { transform: 'translate(60px, -190px) rotate(50deg)' }], 3750, 800, 'ease-in'], ['.hero', [{ transform: 'none' }, { transform: 'translateY(-12px)' }, { transform: 'none' }], 4500, 600],
-        ['.page', [{ opacity: 0, transform: 'translateX(60px) rotate(6deg)' }, { opacity: 1, transform: 'none' }], 5500, 700],
-        ['.s1', show, 6200, 250], ['.bar1', wipe, 6350, 700], ['.s2', show, 6900, 250], ['.bar2', wipe, 7050, 600], ['.s3', show, 7600, 250], ...range(3).map((i) => [`.who${i}`, pop, 7750 + i * 220, 400])],
-      says: [[0, 'PCS creates a training video for your staff.'], [3200, 'Your staff learn how to recognize a phishing email.'], [5400, 'PCS writes a report that shows management what is in place, what remains open, and who is responsible.']],
-      end: 9400,
+        ['.time', wipe, 300, 10200, 'linear'],
+        ...range(3).flatMap((i) => [[`.ring${i}`, pop, 3000 + i * 1700, 450], [`.sign${i}`, rise, 3250 + i * 1700, 450]]),
+        ['.report', pop, 8800, 500], ['.video', [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.86)' }], 10700, 600],
+        ['.page', [{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }], 11100, 600], ['.row0', rise, 11800, 400], ['.track', show, 11900, 300], ['.bar', wipe, 12200, 900], ['.row1', rise, 13100, 400], ['.row2', rise, 13800, 400], ['.named', rise, 15500, 500]],
+      says: [[0, 'PCS creates a training video that shows your staff a sample phishing email.'], [2900, 'The video points out each warning sign in the email.'], [8500, 'Your staff learn to report the email.'], [11000, 'PCS writes a management report that shows what is in place and what remains open.'], [15300, 'The report names who is responsible for each open item and when the fix is due.']],
+      end: 17800,
     },
 
     map: {
-      title: 'PCS connects the sections of a new regulation to controls the company already has.',
+      title: 'Four HIPAA requirements connect to controls that the company already has. Three have supporting evidence, and one shows a control weakness on a laptop.',
       art: () => {
-        const spots = [[286, 48], [352, 34], [424, 54], [310, 104], [384, 98], [444, 124], [276, 162], [346, 158], [416, 178], [302, 214], [372, 220], [440, 226]];
-        const links = [[0, 1], [0, 3], [1, 4], [2, 7], [3, 9], [4, 11]];
-        return range(11).map((i) => `<path d="M${spots[i]}L${spots[i + 1]}" stroke="#2b435e" stroke-width="1.5"/>`).join('') +
-          spots.map(([x, y]) => dot(x, y, 9, '#23405f', `stroke="${LINE}" stroke-width="2"`)).join('') +
-          g('law', box(16, 26, 150, 224, 6, PAPER) + words(32, 56, 'New', 17, INK, 'font-weight="700"') + words(32, 77, 'regulation', 17, INK, 'font-weight="700"') +
-            range(5).map((i) => box(32, 98 + i * 30, 96, 8, 4, '#b9c7d5') + box(32, 98 + i * 30, 96, 8, 4, GOLD, `class="sec${i}"`)).join('')) +
-          links.map(([a, b], i) => line(`thread${i}`, `M166 ${102 + a * 30}C220 ${102 + a * 30} ${spots[b][0] - 60} ${spots[b][1]} ${spots[b][0]} ${spots[b][1]}`, i === 3 || i === 5 ? AMBER : GREEN, 2.5)).join('') +
-          links.map(([, b], i) => at(...spots[b], g(`node${i}`, dot(0, 0, 13, i === 3 || i === 5 ? AMBER : GREEN) + (i === 3 || i === 5 ? words(0, 6, '!', 18, INK, `${mid} font-weight="700"`) : `<path d="M-6 0-2 5 7-5" fill="none" stroke="${PAPER}" stroke-width="3.5" stroke-linecap="round"/>`)))).join('') +
-          [3, 5].map((i) => at(...spots[links[i][1]], dot(0, 0, 13, 'none', `class="wave" stroke="${AMBER}" stroke-width="3"`))).join('') +
-          g('key1', dot(26, 272, 7, GREEN) + words(40, 277, 'Evidence supports it', 15)) + g('key2', dot(250, 272, 7, AMBER) + words(264, 277, 'Control weakness', 15));
+        const law = [['Verify identity', '164.312(d)'], ['Train the workforce', '164.308(a)(5)'], ['Back up data', '164.308(a)(7)'], ['Encrypt data', '164.312(a)(2)(iv)']];
+        const have = [['3.6 Disk encryption', 'LAPTOP-07 is not encrypted'], ['6.3 Multifactor authentication', 'Microsoft 365 scan'], ['11.2 Backups', 'Backup records'], ['14.2 Phishing training', 'Training records']];
+        const y = (i) => 42 + i * 62;
+        return g('law', box(14, 14, 172, 272, 8, PAPER) + words(26, 34, 'HIPAA', 17, INK, BOLD)) +
+          law.map(([a, b], i) => g(`need${i}`, box(24, y(i), 152, 50, 5, '#e6edf4') + g(`hot${i}`, box(24, y(i), 152, 50, 5, GOLD)) + words(34, y(i) + 21, a, 14.5, INK, BOLD) + words(34, y(i) + 39, b, 13, INK))).join('') +
+          g('mine', words(236, 34, 'Your controls and evidence', 15, GOLD, BOLD)) +
+          have.map(([a, b], i) => box(236, y(i), 230, 50, 6, PANEL, `stroke="${LINE}"`) + words(247, y(i) + 21, a, 14, PAPER, BOLD) + g(`ev${i}`, words(247, y(i) + 40, b, 13.5, i ? GREEN : AMBER, BOLD))).join('') +
+          PAIRS.map(([a, b], i) => line(`thread${i}`, `M176 ${y(a) + 25}C210 ${y(a) + 25} 202 ${y(b) + 25} 236 ${y(b) + 25}`, b ? GREEN : AMBER, 3)).join('') +
+          PAIRS.map(([, b], i) => at(452, y(b) + 36, g(`node${i}`, dot(0, 0, 10, b ? GREEN : AMBER) + (b ? `<path d="M-5 0-1.5 4 5.5-4" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>` : words(0, 5.5, '!', 16, INK, `${mid} ${BOLD}`))))).join('') +
+          g('weak', box(236, y(0), 230, 50, 6, 'none', `stroke="${AMBER}" stroke-width="3"`));
       },
       moves: () => [
-        ['.law', [{ opacity: 0, transform: 'translateY(-240px) rotate(-8deg)' }, { opacity: 1, transform: 'translateY(8px)', offset: .8 }, { opacity: 1, transform: 'none' }], 200, 900],
-        ...range(5).map((i) => [`.sec${i}`, wipe, 1300 + i * 420, 400]),
-        ...range(6).flatMap((i) => [[`.thread${i}`, draw, 3500 + i * 520, 750], [`.node${i}`, pop, 4150 + i * 520, 450]]),
-        ['.key1', show, 4800, 400], ['.key2', show, 6300, 400], ['.wave', [{ opacity: 0, transform: 'scale(1)' }, { opacity: 1, offset: .02 }, { opacity: 0, transform: 'scale(2.6)' }], 7300, 1000, 'ease-out', 3]],
-      says: [[0, 'A new regulation applies to your company.'], [1300, 'AI reads each requirement.'], [3500, 'PCS connects each requirement to the controls and evidence you already have.'], [6900, 'You see which control weaknesses remain.']],
-      end: 10300,
+        ['.law', rise, 200, 600], ...range(4).map((i) => [`.need${i}`, rise, 700 + i * 180, 400]),
+        ...PAIRS.flatMap(([a, b], i) => { const t = 3900 + i * 1500 + (i === 3 ? 1500 : 0); return [[`.hot${a}`, show, t, 250], [`.thread${i}`, draw, t + 250, 600], [`.ev${b}`, show, t + 800, 300], [`.node${i}`, pop, t + 850, 400], ...(i === 3 ? [] : [[`.hot${a}`, hide, t + 1350, 250]])]; }),
+        ['.weak', pop, 11100, 500]],
+      says: [[0, 'Harbor Light Insurance Agency signs a healthcare client, so HIPAA applies.'], [3700, 'AI reads each requirement, and PCS finds the control and evidence you already have.'], [9700, 'One control weakness remains because LAPTOP-07 is not encrypted.']],
+      end: 12600,
     },
 
     connect: {
-      title: 'A connection opens between a third-party service and PCS after the company grants access.',
-      art: () => at(202, 144, g('plug', `<path d="M-100 0h70" stroke="${BLUE}" stroke-width="7" stroke-linecap="round"/><rect x="-32" y="-19" width="40" height="38" rx="7" fill="${BLUE}"/><path d="M8-9h15M8 9h15" stroke="${BLUE}" stroke-width="6" stroke-linecap="round"/>`)) +
-        at(272, 144, g('sock', `<path d="M110 0H34" stroke="${GOLD}" stroke-width="7" stroke-linecap="round"/><rect x="-6" y="-21" width="42" height="42" rx="7" fill="${GOLD}"/><path d="M-6-9H8M-6 9H8" stroke="${INK}" stroke-width="6"/>`)) +
-        box(14, 82, 124, 124, 12, PANEL, `stroke="${LINE}" stroke-width="2"`) +
-        `<path d="M58 134h36a11 11 0 0 0 2-22 17 17 0 0 0-32-3 13 13 0 0 0-6 25Z" fill="none" stroke="${BLUE}" stroke-width="3.5"/>` + words(76, 164, 'Third-party', 16, PAPER, mid) + words(76, 184, 'service', 16, PAPER, mid) +
-        box(342, 82, 124, 124, 12, PANEL, `stroke="${GOLD}" stroke-width="2"`) + `<g class="owl"><image href="assets/owl.png" x="380" y="92" width="48" height="78"/></g>` + words(404, 194, 'PCS', 18, PAPER, `${mid} font-weight="700"`) +
-        line('wire', 'M138 144H342', GOLD, 5) +
-        at(240, 144, range(10).map((i) => `<g transform="rotate(${i * 36})"><path class="flash" d="M0-30V-52" stroke="${GOLD}" stroke-width="4" stroke-linecap="round"/></g>`).join('')) +
-        at(240, 50, g('key', `${dot(-22, 0, 15, 'none', `stroke="${GOLD}" stroke-width="7"`)}<path d="M-7 0H34M22 0v12M33 0v10" stroke="${GOLD}" stroke-width="7" stroke-linecap="round"/>`)) +
-        range(5).map((i) => at(150, 144, g(`bit${i}`, box(-8, -8, 16, 16, 4, i % 2 ? GREEN : PAPER)))).join('') +
-        g('open', words(240, 246, 'Connected', 20, GREEN, `${mid} font-weight="700"`)),
+      title: 'The company gives PCS read-only access to its computer management service. PCS requests the list of computers and finds a laptop that was missing from the inventory.',
+      art: () => {
+        const names = ['LAPTOP-07', 'DESKTOP-03', 'LAPTOP-12'];
+        return box(14, 14, 176, 196, 8, PANEL, `stroke="${LINE}"`) + words(26, 37, 'Computer', 15, BLUE, BOLD) + words(26, 56, 'management service', 15, BLUE, BOLD) +
+          names.map((n, i) => box(26, 72 + i * 44, 152, 36, 6, '#23405f') + words(38, 95 + i * 44, n, 14.5)).join('') +
+          box(290, 14, 176, 196, 8, PANEL, `stroke="${GOLD}"`) + `<image href="assets/owl.png" x="300" y="20" width="24" height="39"/>` + words(332, 37, 'PCS hardware', 15.5, GOLD, BOLD) + words(332, 56, 'inventory', 15.5, GOLD, BOLD) +
+          names.map((n, i) => i < 2 ? box(302, 72 + i * 44, 152, 36, 6, '#23405f') + words(314, 95 + i * 44, n, 14.5) : box(302, 72 + i * 44, 152, 36, 6, '#13253a', `stroke="${LINE}" stroke-dasharray="4 4"`)).join('') +
+          g('in2', box(302, 160, 152, 36, 6, GOLD) + words(314, 183, 'LAPTOP-12', 14.5, INK, BOLD)) +
+          g('added', box(400, 168, 48, 20, 10, INK) + words(424, 182.5, 'New', 13, GOLD, `${mid} ${BOLD}`)) +
+          line('ask', 'M290 42H190', BLUE, 3) + line('back', 'M190 134H290', GREEN, 3) +
+          at(240, 84, g('key', `${dot(-15, 0, 10, 'none', `stroke="${GOLD}" stroke-width="5"`)}<path d="M-5 0H26M18 0v8M25 0v7" stroke="${GOLD}" stroke-width="5" stroke-linecap="round" fill="none"/>`)) + g('grant', words(240, 113, 'Read-only', 14, GOLD, `${mid} ${BOLD}`)) +
+          names.map((n, i) => at(26, 72 + i * 44, g(`send${i}`, box(0, 0, 152, 36, 6, GREEN) + words(12, 23, n, 14.5, INK, BOLD)))).join('') +
+          g('term', box(14, 226, 452, 60, 8, '#07111e', `stroke="${LINE}"`)) + `<text class="code0 mono" x="28" y="251" font-size="14.5" fill="${PAPER}">get /computers</text><text class="code1 mono" x="28" y="273" font-size="14.5" fill="${GREEN}">The service returned 3 computers.</text>`;
+      },
       moves: () => [
-        ['.wire', [{ opacity: 0 }, { opacity: 0 }], 0, 10],
-        ['.key', pop, 500, 500], ['.key', [{ transform: 'none' }, { transform: 'rotate(90deg)' }, { transform: 'none' }], 1300, 900], ['.key', [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translate(-150px, 80px) scale(.3)' }], 2300, 800, 'ease-in'],
-        ['.plug', [{ transform: 'translateX(-22px)' }, { transform: 'translateX(-32px)', offset: .3 }, { transform: 'translateX(22px)' }], 3300, 1100, 'ease-in'], ['.sock', [{ transform: 'translateX(22px)' }, { transform: 'translateX(32px)', offset: .3 }, { transform: 'translateX(-12px)' }], 3300, 1100, 'ease-in'],
-        ['.flash', [{ opacity: 0, transform: 'scaleY(.2)' }, { opacity: 1, offset: .05 }, { opacity: 0, transform: 'translateY(-16px) scaleY(1.3)' }], 4380, 600, 'ease-out'],
-        ['.wire', show, 4900, 400], ['.plug', hide, 4900, 400], ['.sock', hide, 4900, 400], ['.open', pop, 5000, 500],
-        ...range(5).map((i) => [`.bit${i}`, [{ opacity: 0, transform: 'none' }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .88 }, { opacity: 0, transform: 'translateX(185px)' }], 5300 + i * 330, 1300, 'linear', 2]),
-        ['.owl', beat, 6500, 500], ['.owl', beat, 7800, 500]],
-      says: [[0, 'You grant access to a service that provides an API library.'], [3200, 'PCS helps your team build the connection.'], [5200, 'The service sends information to PCS.']],
-      end: 9400,
+        ['.key', pop, 700, 500], ['.grant', show, 1200, 400], ['.key', [{ transform: 'none' }, { transform: 'rotate(90deg)' }, { transform: 'none' }], 1700, 900],
+        ['.term', rise, 4000, 400], ['.code0', wipe, 4500, 900, 'steps(14)'], ['.ask', draw, 5500, 700],
+        ['.code1', wipe, 7700, 700, 'steps(28)'], ['.back', draw, 7700, 500],
+        ...range(3).flatMap((i) => [[`.send${i}`, show, 8200 + i * 700, 120], [`.send${i}`, [{ transform: 'none' }, { transform: 'translateX(276px)' }], 8300 + i * 700, 900], ...(i === 2 ? [['.in2', show, 9200 + i * 700, 100]] : []), [`.send${i}`, hide, 9250 + i * 700, 150]]),
+        ['.added', pop, 11400, 500], ['.added', beat, 12200, 600]],
+      says: [[0, 'You give PCS read-only access to the service that manages your computers.'], [3800, 'PCS helps your team write the request for the list of computers.'], [7600, 'The service returns the list, and PCS updates the hardware inventory.'], [11300, 'You find a laptop that was missing from your inventory.']],
+      end: 13400,
     },
   };
 

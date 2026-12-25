@@ -423,6 +423,7 @@ svg.scene path[pathLength] { stroke-dasharray: 1; }
   .scene-says { grid-column: 1 / -1; grid-row: 2; }
 }
 
+.scene-note { margin: 1.4rem 0 0; color: var(--muted); font-size: .95rem; }
 /* Pricing: a box opens a sample on the same page (scan-samples.js). */
 .sample-grid .ready { cursor: pointer; transition: border-color .4s ease, box-shadow .4s ease; }
 .sample-grid .ready:hover, .sample-grid .ready.open { border-color: #bd9650; box-shadow: 0 12px 28px #0b18291f; }
