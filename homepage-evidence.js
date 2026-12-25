@@ -23,7 +23,15 @@ evidenceButton.addEventListener('click', () => {
         { duration: 280, easing: 'ease-out' },
       );
     }
-    evidence.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'ease-out' });
+    // The evidence record swings out of the page toward the reader.
+    evidence.animate(
+      [
+        { opacity: 0, transform: 'perspective(1200px) rotateX(-75deg) translateZ(-60px)' },
+        { opacity: 1, transform: 'perspective(1200px) rotateX(14deg) rotateY(-10deg) translateZ(40px)', offset: 0.6 },
+        { opacity: 1, transform: 'perspective(1200px) rotateX(0) rotateY(0) translateZ(0)' },
+      ],
+      { duration: 1100, easing: 'cubic-bezier(.3, 0, .15, 1)' },
+    );
   }
 
   if (evidence.getBoundingClientRect().bottom > window.innerHeight) {

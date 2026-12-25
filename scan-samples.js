@@ -1,5 +1,5 @@
 // Pricing page: a click on a box opens a sample on the same page.
-// The sample grows slowly from the box that the reader clicked.
+// The sample lifts off the page from the box that the reader clicked, turns, and then lies flat.
 (() => {
   const grid = document.querySelector('.sample-grid');
   if (!grid || !Element.prototype.animate) return;
@@ -150,9 +150,10 @@
     const scale = from.width / to.width;
     const hidden = Math.max(0, to.height - from.height / scale);
     return [
-      { opacity: 0, transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${scale})`, clipPath: `inset(0 0 ${hidden}px 0)` },
+      { opacity: 0, transform: `perspective(2400px) translate3d(${from.left - to.left}px, ${from.top - to.top}px, 0) scale(${scale}) rotateX(0deg) rotateY(0deg)`, clipPath: `inset(0 0 ${hidden}px 0)` },
       { opacity: 1, offset: 0.18 },
-      { opacity: 1, transform: 'none', clipPath: 'inset(0 0 0 0)' },
+      { transform: `perspective(2400px) translate3d(${(from.left - to.left) * 0.4}px, ${(from.top - to.top) * 0.4}px, 80px) scale(${scale + (1 - scale) * 0.55}) rotateX(12deg) rotateY(-30deg)`, offset: 0.5 },
+      { opacity: 1, transform: 'perspective(2400px) translate3d(0, 0, 0) scale(1) rotateX(0deg) rotateY(0deg)', clipPath: 'inset(0 0 0 0)' },
     ];
   };
 
