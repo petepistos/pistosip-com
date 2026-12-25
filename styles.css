@@ -218,6 +218,7 @@ html { scroll-padding-top: var(--site-header-height, 5.2rem); }
 .control-record thead th, .control-rules h2 { color: #55646f; font: 650 .78rem/1.35 "Segoe UI", system-ui, sans-serif; letter-spacing: .03em; }
 .control-record tbody tr:last-child > * { border-bottom: 0; }
 .control-record td { white-space: nowrap; }
+.control-body tbody tr:first-child > * { padding-bottom: 1.75rem; }
 .control-record b { color: #17803d; }
 .control-record small { display: block; color: #4a5a6b; font-size: .84rem; font-weight: 400; }
 .control-rules { padding-left: 1rem; border-left: 1px solid #e3e5e8; }
@@ -532,3 +533,17 @@ h2 + .feature { margin-top: 2.2rem; }
   .feature:nth-of-type(even) > .split-wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
   .feature:nth-of-type(even) .framed-image { order: 2; }
 }
+
+/* The vCISO tour plays on the same page (vciso-tour.js). */
+.vciso { margin-top: 3rem; }
+.tour-start { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.tour-start[hidden], .tour-close[hidden] { display: none; }
+.tour-start img { display: block; width: 100%; height: auto; }
+.tour-start::after { content: ""; position: absolute; inset: 0; background: #0b182926; transition: background-color .4s ease; }
+.tour-start:hover::after { background: transparent; }
+.tour-play { position: absolute; z-index: 1; top: 80%; left: 50%; display: inline-flex; align-items: center; gap: .55rem; transform: translate(-50%, -50%); padding: .8rem 1.3rem; border-radius: 2rem; color: #132236; background: var(--gold); box-shadow: 0 10px 28px #0b182966; font: 700 1.05rem "Segoe UI", system-ui, sans-serif; white-space: nowrap; }
+.tour-start:focus-visible, .tour-close:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.tour-close { margin-left: .4rem; padding: .3rem .8rem; border: 1px solid var(--blue); border-radius: .35rem; color: var(--blue); background: none; font: 600 .92rem "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+.tour-frame iframe { display: block; width: 100%; height: min(calc(100vw * .56 + 12rem), calc(100vh - 11rem)); min-height: 24rem; border: 0; }
+.vciso.open .split { grid-template-columns: minmax(0, 1fr); }
+.vciso.open .tour-frame { order: -1; }
