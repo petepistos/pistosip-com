@@ -1,117 +1,13 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Skopein | The scanning engine inside Pistos Compliance Sentinel</title>
-  <meta content="Skopein checks the settings on supported systems without changing them. PCS attaches the results to the controls they support, so your team can see the finding and decide what to fix." name="description">
-  <link href="https://pistosip.com/pages/skopein.html" rel="canonical">
-  <meta content="website" property="og:type">
-  <meta content="Skopein | The scanning engine inside Pistos Compliance Sentinel" property="og:title">
-  <meta content="Skopein checks the settings on supported systems without changing them. PCS attaches the results to the controls they support, so your team can see the finding and decide what to fix." property="og:description">
-  <meta content="https://pistosip.com/pages/skopein.html" property="og:url">
-  <meta content="https://pistosip.com/images/home/pcs-tv-poster.jpg" property="og:image">
-  <meta content="Pistos Information Protection" property="og:site_name">
-  <link rel="stylesheet" href="../styles.css?v=features">
-  <script src="../navigation.js?v=products-menu" defer></script>
-  <script src="../screenshot-zoom.js" defer></script>
+<meta charset="UTF-8">
+<title>This page has moved | Pistos Information Protection</title>
+<meta http-equiv="refresh" content="0; url=scopein.html">
+<link rel="canonical" href="https://pistosip.com/pages/scopein.html">
+<meta name="robots" content="noindex">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="../">
-        <img src="../assets/owl.png" width="28" height="46" alt="">
-        <span>Pistos<span class="brand-sub">Information Protection</span></span>
-      </a>
-      <nav aria-label="Main navigation">
-        <details name="header-menu" class="nav-menu">
-          <summary>Products and Services</summary>
-          <div class="nav-menu-links">
-            <a href="pcs.html">Explore PCS</a>
-            <a href="skopein.html" aria-current="page">See what Skopein checks</a>
-            <a href="pistos-dd.html">Explore Pistos DD</a>
-            <a href="pcs.html#professional-help">Explore virtual CISO services</a>
-          </div>
-        </details>
-        <a href="../how-pcs-uses-ai.html">How PCS Uses AI</a>
-        <details name="header-menu" class="nav-menu industries-menu">
-          <summary>Industries</summary>
-          <div class="nav-menu-links">
-            <a href="../insurance.html">Insurance Agencies and Aggregators</a>
-            <a href="../healthcare.html">Healthcare Providers</a>
-            <a href="../defense.html">Defense Contractors</a>
-            <div class="industry-menu-group" role="group" aria-labelledby="investment-menu-label">
-              <p id="investment-menu-label">Investment and Professional Services</p>
-              <a href="../professional-services.html#hedge-funds">Hedge Funds</a>
-              <a href="../professional-services.html#accounting-firms">Accounting Firms</a>
-              <a href="../professional-services.html#legal-firms">Legal Firms</a>
-            </div>
-          </div>
-        </details>
-        <a href="pricing.html">Pricing</a>
-        <a href="contact.html">Contact Us</a>
-      </nav>
-      <div class="header-actions">
-        <a class="signin" href="https://tier1.pistosip.com/static/login.html">Client sign-in</a>
-        <a class="button button-small button-outline" href="https://demo.pistosip.com/try">Start a test drive</a>
-      </div>
-    </div>
-  </header>
-  <main id="main">
-<section class="hero" aria-labelledby="page-title">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow">Skopein</p>
-      <h1 id="page-title">See how your systems are configured.</h1>
-      <p>Skopein checks the settings on supported systems without changing them. PCS attaches the results to the controls they support, so your team can see the finding and decide what to fix.</p>
-      <div class="actions"><a class="button button-gold" href="https://demo.pistosip.com/try">Start a test drive</a><a class="button button-light" href="pricing.html#skopein">See Skopein pricing</a></div>
-    </div>
-    <figure class="record">
-      <figcaption class="record-label">Skopein <span>Sample scan result</span></figcaption>
-      <a aria-label="Enlarge the picture: Skopein evidence for the remote management check, listing the computers that failed the check, the dates, and what the scanner found" class="screenshot-link" href="../images/pcs/scan-evidence.png"><img alt="Skopein evidence for the remote management check, listing the computers that failed the check, the dates, and what the scanner found" src="../images/pcs/scan-evidence.png"></a>
-    </figure>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap"><h2>What Skopein checks</h2><table class="scan-table"><caption class="visually-hidden">Skopein scanner coverage</caption><thead><tr><th scope="col">Scan</th><th scope="col">Examples of covered systems and checks</th></tr></thead><tbody><tr><th scope="row">Internal systems</th><td>Windows, macOS, Linux, Windows Server, Active Directory, DNS, Microsoft 365 and Google Workspace. Checks depend on the system.</td></tr><tr><th scope="row">Public perimeter</th><td>Exposed services, open ports, certificates and email authentication settings.</td></tr><tr><th scope="row">Databases</th><td>Microsoft SQL Server, PostgreSQL, MongoDB and Oracle. Reviews configuration, accounts and permissions on supported deployments.</td></tr><tr><th scope="row">Firewalls</th><td>Rules, NAT and port forwarding, administrator access and VPN access.</td></tr><tr><th scope="row">Web applications</th><td>Customer-facing sites, portals and application sign-in pages. Checks for common issues from the OWASP Top 10.</td></tr></tbody></table></div>
-</section>
-
-<section class="section services">
-  <div class="wrap"><div class="split"><div><h2>From vulnerability to remediation</h2><ol class="steps"><li>Scan reports explain what the findings mean for management and show IT the settings behind them.</li><li>Review the recommended fix for each reported control weakness. Where a script is available, your IT team should review and test it before use.</li><li>Rescan to check whether the finding is resolved.</li><li>PCS stores dated scan evidence so you can compare before and after.</li></ol></div><figure><div class="code"><div class="code-title">Repair-ScopeinWin.ps1</div><pre><span class="c"># W-12  WinRM (Windows Remote Management)
-# Issue:  WinRM enabled and listening when not required
-# Action: Disable PS Remoting and the WinRM service
-# Risk:   High</span>
-
-<span class="k">Disable-PSRemoting</span> <span class="f">-Force</span>
-<span class="k">Stop-Service</span> WinRM <span class="f">-Force</span>
-<span class="k">Set-Service</span> WinRM <span class="f">-StartupType</span> Disabled</pre></div><figcaption class="caption">Here’s the remediation script PCS generated for a remote management vulnerability on a Windows computer.</figcaption></figure></div></div>
-</section>
-
-<section class="section compact">
-  <div class="wrap"><div><h2>Use Skopein by itself or with PCS.</h2><div class="actions"><a class="button button-gold" href="pricing.html#skopein">See Skopein pricing</a></div></div></div>
-</section>
-
-<section class="closeout" aria-labelledby="close-title">
-  <div class="wrap closeout-inner">
-    <h2 id="close-title">Try PCS free for 14 days</h2>
-    <div class="actions"><a class="button button-gold" href="https://demo.pistosip.com/try">Start a test drive</a><a class="button button-light" href="https://outlook.office.com/bookwithme/user/891e8d96d6eb4406b07253c122195c48@pistosip.com/meetingtype/pIMLaObjkEWSd-MMiQaGWw2?anonymous&amp;ismsaljsauthenabled">Book a briefing</a></div>
-  </div>
-</section>
-  </main>
-  <footer>
-    <div class="wrap footer-inner">
-      <div><strong>Pistos Information Protection</strong><br><a href="tel:+18002915058">(800) 291-5058</a></div>
-      <nav aria-label="Footer navigation">
-        <a class="footer-signin" href="https://tier1.pistosip.com/static/login.html">Client sign-in</a>
-        <a href="about.html">About Pistos</a>
-        <a href="insights.html">Published Work</a>
-        <a href="contact.html">Contact</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-      </nav>
-    </div>
-  </footer>
+<p>This page has moved. <a href="scopein.html">Continue to Scopein.</a></p>
 </body>
 </html>

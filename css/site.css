@@ -118,10 +118,10 @@ p { font-weight: 400; }
 .def-card-body { padding: 1.25rem 1.5rem; }
 .def-desc { font-size: 0.88rem; color: var(--text-mid); line-height: 1.75; font-weight: 400; }
 
-/* ── Skopein callout ──────────────────────────────────── */
-.skopein-callout { background: var(--navy); color: var(--cream); padding: 1.25rem 1.5rem; margin-top: 1.25rem; border-radius: 0 0 4px 4px; }
-.skopein-callout p { font-size: 0.82rem; color: #8AAABB; font-style: italic; font-weight: 400; line-height: 1.7; }
-.skopein-callout strong { color: var(--gold); font-weight: 400; font-style: normal; }
+/* ── Scopein callout ──────────────────────────────────── */
+.scopein-callout { background: var(--navy); color: var(--cream); padding: 1.25rem 1.5rem; margin-top: 1.25rem; border-radius: 0 0 4px 4px; }
+.scopein-callout p { font-size: 0.82rem; color: #8AAABB; font-style: italic; font-weight: 400; line-height: 1.7; }
+.scopein-callout strong { color: var(--gold); font-weight: 400; font-style: normal; }
 
 /* ── Mission bar ──────────────────────────────────────── */
 .mission-bar { background: var(--navy); padding: 2rem; text-align: center; border-top: 3px solid var(--gold); }

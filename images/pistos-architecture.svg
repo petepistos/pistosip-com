@@ -3,7 +3,7 @@
      viewBox="0 0 800 720" role="img" aria-labelledby="aegis-title aegis-desc"
      font-family="'Cormorant Garamond', Garamond, Georgia, serif">
   <title id="aegis-title">Pistos product architecture</title>
-  <desc id="aegis-desc">Aegis vCISO services umbrella over the PCS platform: Mathisi (Security and Awareness), PCS Compliance Core, and Skopein (Vulnerability Management). Together they form PCS — Pistos Compliance Sentinel — for organizations under 500 employees across insurance, defense, and healthcare.</desc>
+  <desc id="aegis-desc">Aegis vCISO services umbrella over the PCS platform: Mathisi (Security and Awareness), PCS Compliance Core, and Scopein (Vulnerability Management). Together they form PCS — Pistos Compliance Sentinel — for organizations under 500 employees across insurance, defense, and healthcare.</desc>
 
   <style>
     .umbrella-name { font-size: 56px; font-weight: 500; fill: #152440; }
@@ -45,8 +45,8 @@
     <text x="400" y="248" text-anchor="middle" class="pillar-greek">Pistos Compliance Sentinel</text>
     <text x="400" y="272" text-anchor="middle" class="eyebrow-xs">COMPLIANCE &#160;CORE</text>
   </a>
-  <a xlink:href="../pages/skopein.html" href="../pages/skopein.html" target="_top" aria-label="Skopein pillar detail">
-    <text x="660" y="225" text-anchor="middle" class="pillar-name">Skopein</text>
+  <a xlink:href="../pages/scopein.html" href="../pages/scopein.html" target="_top" aria-label="Scopein pillar detail">
+    <text x="660" y="225" text-anchor="middle" class="pillar-name">Scopein</text>
     <text x="660" y="248" text-anchor="middle" class="pillar-greek">σκοπεῖν</text>
     <text x="660" y="272" text-anchor="middle" class="eyebrow-xs">VULNERABILITY &#160;MANAGEMENT</text>
   </a>

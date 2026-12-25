@@ -34,7 +34,7 @@
     ['Save the recovery password to your Microsoft Entra ID account, and confirm that you can see the password there.', '$key = (get-bitlockervolume c:).keyprotector |\n  where-object keyprotectortype -eq recoverypassword\nbackuptoaad-bitlockerkeyprotector -mountpoint c: -keyprotectorid $key.keyprotectorid'],
     ['Turn on encryption, and restart the computer.', 'enable-bitlocker -mountpoint c: -encryptionmethod xtsaes256 -tpmprotector'],
     ['Confirm that the protection status is “On” after encryption finishes.', 'get-bitlockervolume -mountpoint c: | select-object volumestatus, protectionstatus'],
-    ['Run the Skopein scan again. Skopein checks the drive and records the new result.'],
+    ['Run the Scopein scan again. Scopein checks the drive and records the new result.'],
   ];
 
   const weaknesses = [
@@ -53,7 +53,7 @@
   const samples = {
     management: {
       name: 'Sample management report',
-      boxes: [`${top('Windows computers: management report', 'Harbor Light Insurance Agency, a fictitious company. Skopein scanned 12 computers on December 18, 2026.')}
+      boxes: [`${top('Windows computers: management report', 'Harbor Light Insurance Agency, a fictitious company. Scopein scanned 12 computers on December 18, 2026.')}
         <p class="sample-lead show" ${step(0)}>The most urgent finding is that two laptops store client files on drives without encryption.</p>
         <div class="sample-scroll"><table class="sample-table stack"><thead><tr><th scope="col">Test area</th><th scope="col">What we found</th><th scope="col">What it means for your business</th><th scope="col">Urgency</th></tr></thead><tbody>
         ${areas.map((a, i) => `<tr class="show" ${step(i + 1)}><th scope="row">${a[0]}</th><td data-name="What we found">${a[1]}</td><td data-name="What it means for your business">${a[2]}</td><td data-name="Urgency">${level(a[3])}<br>${a[4]}</td></tr>`).join('')}
@@ -61,11 +61,11 @@
     },
     technical: {
       name: 'Sample technical report',
-      boxes: [`${top('Windows computers: technical report', 'Harbor Light Insurance Agency, a fictitious company. Skopein scanned 12 computers on December 18, 2026. This excerpt shows four of the seven findings.')}
+      boxes: [`${top('Windows computers: technical report', 'Harbor Light Insurance Agency, a fictitious company. Scopein scanned 12 computers on December 18, 2026. This excerpt shows four of the seven findings.')}
         <div class="sample-scroll"><table class="sample-table stack"><thead><tr><th scope="col">Computer</th><th scope="col">Check</th><th scope="col">Required setting</th><th scope="col">Setting found</th><th scope="col">Control</th><th scope="col">Risk</th></tr></thead><tbody>
         ${findings.map((f, i) => `<tr class="show" ${step(i)}><th scope="row">${f[0]}</th><td data-name="Check">${f[1]}</td><td data-name="Required setting">${f[2]}</td><td data-name="Setting found">${f[3]}</td><td data-name="Control">${f[4]}</td><td data-name="Risk">${level(f[5])}</td></tr>`).join('')}
         </tbody></table></div>
-        <div class="show" ${step(5)}><h5>Evidence appendix: LAPTOP-07, check W-14</h5><p>Skopein recorded this result on December 18, 2026, at 9:14 AM Eastern Time.</p>
+        <div class="show" ${step(5)}><h5>Evidence appendix: LAPTOP-07, check W-14</h5><p>Scopein recorded this result on December 18, 2026, at 9:14 AM Eastern Time.</p>
         ${code('get-bitlockervolume -mountpoint c:\n\nmount point        : C:\nvolume status      : FullyDecrypted\nprotection status  : Off\nkey protector      : {}')}</div>`],
     },
     remediation: {

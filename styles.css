@@ -24,7 +24,7 @@ img { display: block; max-width: 100%; }
 h1, h2, h3, p, figure, blockquote { margin: 0; }
 p { line-height: 1.65; }
 .wrap { width: min(calc(100% - 3rem), 78rem); margin-inline: auto; }
-section[id], #sample { scroll-margin-top: 2rem; }
+section[id], #sample, #skopein { scroll-margin-top: 2rem; }
 .skip { position: absolute; transform: translateY(-160%); background: white; z-index: 2; padding: .8rem 1rem; }
 .footer-signin { display: none; }
 .skip:focus { transform: translateY(0); }
@@ -502,3 +502,9 @@ h2 + .feature { margin-top: 2.2rem; }
 .feature > h3 { font-size: 1.5rem; line-height: 1.3; }
 .feature > .split { margin-top: 1.1rem; }
 .framed-image.tall img { aspect-ratio: 1692 / 980; object-fit: cover; object-position: top left; }
+
+/* Every second row shows the points on the left and the picture on the right. */
+@media (min-width: 60.01rem) {
+  .feature:nth-of-type(even) > .split-wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
+  .feature:nth-of-type(even) .framed-image { order: 2; }
+}

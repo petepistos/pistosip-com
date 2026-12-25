@@ -29,7 +29,7 @@ const NAV = `
   <a class="mn-brand" href="${base}index.html"><img src="${base}images/home/owl.png" alt="Pistos owl logo"><span>Pistos<small>Information Protection</small></span></a>
   <nav class="mn-menu" aria-label="Main">
     <a class="mn-l" href="${base}pages/pcs.html">Compliance Sentinel</a>
-    <a class="mn-l" href="${base}pages/skopein.html">Skopein</a>
+    <a class="mn-l" href="${base}pages/scopein.html">Scopein</a>
     <a class="mn-l" href="${base}index.html#who">Who PCS serves</a>
     <a class="mn-l" href="${base}pages/insights.html">Published work</a>
     <a class="mn-l" href="${base}pages/pricing.html">Pricing</a>
