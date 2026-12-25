@@ -494,3 +494,11 @@ svg.scene path[pathLength] { stroke-dasharray: 1; }
   .sample-table.stack :is(th, td) { padding: .2rem 0; border: 0; }
   .sample-table.stack td::before { content: attr(data-name); display: block; margin-top: .35rem; color: var(--muted); font-size: .88rem; font-weight: 700; }
 }
+
+/* A large picture on the left with gold-numbered points on the right. */
+@media (min-width: 60.01rem) { .split-wide { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); } }
+.feature { margin-top: clamp(2.6rem, 5vw, 4.2rem); }
+h2 + .feature { margin-top: 2.2rem; }
+.feature > h3 { font-size: 1.5rem; line-height: 1.3; }
+.feature > .split { margin-top: 1.1rem; }
+.framed-image.tall img { aspect-ratio: 1692 / 980; object-fit: cover; object-position: top left; }
