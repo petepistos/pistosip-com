@@ -215,17 +215,22 @@ html { scroll-padding-top: var(--site-header-height, 5.2rem); }
 .control-body { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 1rem; padding: .3rem 1rem 1rem; }
 .control-record table { width: 100%; height: max-content; border-collapse: collapse; }
 .control-record th, .control-record td { padding: .55rem .5rem .55rem 0; border: 0; border-bottom: 1px solid #e3e5e8; background: none; color: #14263b; font-size: .9rem; text-align: left; vertical-align: top; }
-.control-record thead th, .control-rules h2 { color: #55646f; font: 650 .78rem/1.35 "Segoe UI", system-ui, sans-serif; letter-spacing: .03em; }
+.control-record thead th, .control-body h2 { color: #55646f; font: 650 .78rem/1.35 "Segoe UI", system-ui, sans-serif; letter-spacing: .03em; }
 .control-record tbody tr:last-child > * { border-bottom: 0; }
 .control-record td { white-space: nowrap; }
-.control-body tbody tr:first-child > * { padding-bottom: 1.75rem; }
+.control-body tbody tr:first-child:not(:last-child) > * { padding-bottom: 1.75rem; }
 .control-record b { color: #17803d; }
 .control-record small { display: block; color: #4a5a6b; font-size: .84rem; font-weight: 400; }
 .control-rules { padding-left: 1rem; border-left: 1px solid #e3e5e8; }
-.control-rules h2 { margin: .55rem 0 .5rem; }
+.control-body h2 { margin: .55rem 0 .5rem; }
 .control-rules h3 { margin: .5rem 0 .15rem; color: #14263b; font: 700 .84rem/1.4 "Segoe UI", system-ui, sans-serif; }
 .control-rules ul { margin: 0; padding: 0; list-style: none; }
 .control-rules li { margin: 0 0 .25rem; color: #1d4e9e; }
+.control-met.not-met { background: #b91c1c; }
+.control-record .failed, .control-record .fix-late { color: #b3261e; }
+.control-record .fix-links { color: #1d4e9e; }
+.control-record .fix-late { margin: .15rem 0 .9rem; }
+.control-rules code { white-space: nowrap; color: #4a5a6b; font: 400 .82rem ui-monospace, Consolas, monospace; }
 .evidence-record { padding: 1rem 1.1rem; background: #fff; }
 .evidence-record .control-score { padding: 0 0 .7rem; }
 .evidence-record .control-score span { background: #1f7a45; }

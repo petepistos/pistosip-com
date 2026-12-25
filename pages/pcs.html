@@ -12,7 +12,7 @@
   <meta content="https://pistosip.com/pages/pcs.html" property="og:url">
   <meta content="https://pistosip.com/images/home/pcs-tv-poster.jpg" property="og:image">
   <meta content="Pistos Information Protection" property="og:site_name">
-  <link rel="stylesheet" href="../styles.css?v=vciso">
+  <link rel="stylesheet" href="../styles.css?v=record">
   <script src="../navigation.js?v=products-menu" defer></script>
   <script src="../vciso-tour.js" defer></script>
   <script src="../screenshot-zoom.js?v=3d" defer></script>
@@ -70,7 +70,33 @@
     </div>
     <figure class="record">
       <figcaption class="record-label">Pistos Compliance Sentinel (PCS) <span>Sample control record</span></figcaption>
-      <a aria-label="Enlarge the picture: The PCS record for Control 4.6, marked Not met, with the failed remote access checks, the fixes, and the date of the evidence" class="screenshot-link" href="../images/pcs/control-record.png"><img alt="The PCS record for Control 4.6, marked Not met, with the failed remote access checks, the fixes, and the date of the evidence" src="../images/pcs/control-record.png"></a>
+      <div class="control-record">
+        <div class="control-head">
+          <span class="control-number">4.6</span>
+          <p><strong>Securely manage assets and software</strong><br>The Remote management access (W-12) check failed on 3 of 19 computers. The Remote Desktop (W-13) check failed on 3 of 19 computers.</p>
+          <span class="control-met not-met">Not met</span>
+        </div>
+        <p class="control-score"><span>5.1 of 25</span> The score for Windows computers is 5.1 of 25 points.</p>
+        <div class="control-body">
+          <div>
+            <table>
+              <thead><tr><th scope="col">Platform</th><th scope="col">Result</th><th scope="col">Evidence date</th></tr></thead>
+              <tbody><tr><th scope="row">Windows computers</th><td><b class="failed">Fail</b> · Evidence</td><td>2026-10-25</td></tr></tbody>
+            </table>
+            <h2>Requirements in the applicable regulations</h2>
+            <p>No requirement in the regulations that apply to this company maps to this control.</p>
+          </div>
+          <div class="control-rules">
+            <h2>Fix</h2>
+            <h3>Remote management access <code>W-12</code></h3>
+            <p class="fix-links">Manual fix · Remediation script</p>
+            <p class="fix-late">4 items are still to be fixed. The earliest is due on 2026-06-01. 4 are late.</p>
+            <h3>Remote Desktop <code>W-13</code></h3>
+            <p class="fix-links">Manual fix · Remediation script</p>
+            <p class="fix-late">5 items are still to be fixed. The earliest is due on 2026-05-09. 5 are late.</p>
+          </div>
+        </div>
+      </div>
     </figure>
   </div>
 </section>
