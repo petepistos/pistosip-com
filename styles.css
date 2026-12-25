@@ -380,3 +380,46 @@ html { scroll-padding-top: var(--site-header-height, 5.2rem); }
 .zoom-close:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
 .zoom-source { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .zoom::before, .zoom-close { transition: none; } }
+
+/* How PCS Uses AI: a box opens on the same page and plays a short scene (ai-scenes.js). */
+.ai-grid { align-items: stretch; }
+.ai-grid article.ready { position: relative; cursor: pointer; transition: background-color .7s ease, border-color .4s ease, box-shadow .4s ease; }
+.ai-grid article.ready:hover:not(.open) { border-color: #bd9650; box-shadow: 0 12px 28px #0b18291f; }
+.scene-button { padding: 0; border: 0; color: inherit; background: none; font: inherit; text-align: left; cursor: pointer; }
+.scene-button:focus-visible { outline: 3px solid #386ab3; outline-offset: 5px; border-radius: 2px; }
+.ai-grid .scene-cue { display: flex; align-items: center; gap: .55rem; margin: auto 0 0; color: var(--blue); font-weight: 700; font-size: .95rem; }
+.scene-cue svg { flex: none; overflow: visible; }
+.scene-cue circle { fill: var(--gold); transform-origin: center; transition: transform .4s ease; }
+.scene-cue path { fill: #14263b; }
+.ai-grid article:hover .scene-cue circle { transform: scale(1.18); }
+.ai-grid article.open { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-template-rows: auto auto 1fr; column-gap: clamp(1.2rem, 3vw, 2.6rem); padding: clamp(1.2rem, 2.6vw, 2.1rem); border-color: #40546b; color: var(--white); background: radial-gradient(ellipse at 88% 0%, #213b58 0%, transparent 62%), var(--navy); cursor: default; }
+.ai-grid article.open h3 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 500; letter-spacing: -.02em; line-height: 1.15; }
+.ai-grid article.open > p { color: #dae4ee; }
+.ai-grid article.open .scene-button:focus-visible { outline-color: var(--gold); }
+.ai-grid article.open .scene-cue { align-self: end; color: var(--gold); cursor: pointer; }
+.ai-grid article.open .scene-cue span { font-size: 0; }
+.ai-grid article.open .scene-cue span::after { content: "Close this scene"; font-size: .95rem; }
+.ai-grid article.open .scene-cue path { d: path("M8 8l8 8M16 8l-8 8"); fill: none; stroke: #14263b; stroke-width: 2.4; stroke-linecap: round; }
+.scene-stage { grid-column: 2; grid-row: 1 / span 3; min-width: 0; }
+.scene-stage[hidden] { display: none; }
+svg.scene { display: block; width: 100%; height: auto; overflow: hidden; border: 1px solid #40546b; border-radius: .5rem; background: #0e2138; font-family: "Segoe UI", system-ui, sans-serif; }
+svg.scene .mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
+svg.scene :is(g, rect, circle, path, text) { transform-box: fill-box; transform-origin: center; }
+svg.scene g[transform] { transform-box: view-box; transform-origin: 0 0; }
+svg.scene path[pathLength] { stroke-dasharray: 1; }
+.scene-foot { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .8rem 1rem; min-height: 4.4rem; margin-top: .8rem; }
+.scene-steps { display: flex; gap: .35rem; }
+.scene-steps i { width: .6rem; height: .6rem; border-radius: 50%; background: #40546b; transition: background-color .4s ease; }
+.scene-steps i.on { background: var(--gold); }
+.ai-grid .scene-says { margin: 0; color: var(--white); font-size: 1.08rem; line-height: 1.45; }
+.scene-again { min-height: 2.65rem; padding: .5rem .95rem; border: 1px solid #91a6be; border-radius: .4rem; color: var(--white); background: transparent; font: 700 .92rem "Segoe UI", system-ui, sans-serif; cursor: pointer; transition: opacity .3s ease; }
+.scene-again:hover { background: #223954; }
+.scene-again:disabled { opacity: 0; }
+.scene-again:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 48rem) {
+  .ai-grid article.open { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .scene-stage { grid-column: 1; grid-row: auto; order: 2; margin-top: .4rem; }
+  .ai-grid article.open .scene-cue { order: 3; margin-top: .4rem; }
+  .scene-foot { grid-template-columns: 1fr auto; min-height: 7.4rem; align-content: start; }
+  .scene-says { grid-column: 1 / -1; grid-row: 2; }
+}
