@@ -6,9 +6,9 @@
   <meta name="description" content="Pistos Compliance Sentinel uses AI to write customized policies, collect current evidence, and track cybersecurity fixes.">
   <title>AI-Driven Cybersecurity Compliance | Pistos Compliance Sentinel</title>
   <link rel="canonical" href="https://pistosip.com/">
-  <link rel="stylesheet" href="styles.css?v=story">
+  <link rel="stylesheet" href="styles.css?v=text">
   <script src="navigation.js?v=products-menu" defer></script>
-  <script src="homepage-evidence.js?v=3d" defer></script>
+  <script src="homepage-evidence.js?v=text" defer></script>
   <script src="screenshot-zoom.js?v=3d" defer></script>
 </head>
 <body>
@@ -70,15 +70,48 @@
             <div class="record-label">Pistos Compliance Sentinel (PCS) <span>Sample Risk Assessment record</span></div>
             <p class="record-description">Your risk assessment shows which controls apply, what the evidence supports, and where your team still has work to do.</p>
           </figcaption>
-          <div class="assessment-preview">
-            <img src="assets/pcs-control-6-3.webp" width="824" height="374" alt="PCS risk assessment. Control 6.3, multifactor authentication for externally exposed applications, is marked Met. The Microsoft 365 row shows Pass and an Evidence link, and the record lists the NY DFS 500 and HIPAA requirements the control supports.">
-            <button class="assessment-evidence-button" type="button" aria-label="Microsoft 365 Evidence" aria-controls="homepage-evidence" aria-expanded="false" hidden>
-              <span class="assessment-pointer" aria-hidden="true">← Click here</span>
-            </button>
+          <div class="assessment-preview control-record">
+            <div class="control-head">
+              <span class="control-number">6.3</span>
+              <p><strong>Multifactor authentication for externally exposed applications</strong><br>Also required by HIPAA, New York State cybersecurity regulation</p>
+              <span class="control-met">Met</span>
+            </div>
+            <p class="control-score"><span>21.6 of 25</span> The score for Microsoft 365 is 21.6 of 25 points.</p>
+            <div class="control-body">
+              <table>
+                <thead><tr><th scope="col">Platform</th><th scope="col">Result</th><th scope="col">Evidence date</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Microsoft 365</th><td><b>Pass</b> · <button class="assessment-evidence-button" type="button" aria-label="Microsoft 365 Evidence" aria-controls="homepage-evidence" aria-expanded="false">Evidence<span class="assessment-pointer" aria-hidden="true">↑ Click here</span></button></td><td>2026-12-13</td></tr>
+                  <tr><th scope="row">Signed form<small>Line-of-business application access form, question 6</small></th><td><b>Pass</b> · Evidence</td><td>2026-11-29</td></tr>
+                </tbody>
+              </table>
+              <div class="control-rules">
+                <h2>Requirements in the applicable regulations</h2>
+                <h3>NY DFS 500</h3>
+                <ul><li>500.11(b)(1) Supplier access controls and MFA</li><li>500.12(a)(2) MFA for remote third-party apps with NPI: 19(a)</li></ul>
+                <h3>HIPAA</h3>
+                <ul><li>164.312(d) Person or entity authentication</li><li>164.308(a)(5)(ii)(D) Password management</li></ul>
+              </div>
+            </div>
           </div>
           <div class="homepage-evidence" id="homepage-evidence" hidden>
             <p class="record-description">Microsoft 365 evidence record</p>
-            <a class="screenshot-link" href="assets/pcs-control-6-3-evidence.webp" aria-label="Enlarge the Microsoft 365 evidence record"><img src="assets/pcs-control-6-3-evidence.webp" width="760" height="502" alt="PCS evidence for Harbor Light Insurance Agency, a fictitious company. The Microsoft 365 scan passed. Multifactor authentication is enforced for all users, older sign-in methods are blocked, and no one can sign in to a shared mailbox directly."></a>
+            <div class="control-record evidence-record">
+              <p class="control-score"><span>Pass</span> The scan found every required setting in place on Microsoft 365.</p>
+              <h2>Multifactor authentication for externally exposed applications <span class="control-number">6.3</span></h2>
+              <p>Evidence for Harbor Light Insurance Agency on Microsoft 365. Harbor Light is a fictitious company.</p>
+              <table>
+                <thead><tr><th scope="col">Policy or setting</th><th scope="col">State found by the scan</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Conditional Access rules</th><td>Sign-in rules require two-step from unknown places</td></tr>
+                  <tr><th scope="row">Conditional Access rules</th><td>Multifactor is enforced at sign-in for all users by the rule “Require multifactor for all users”</td></tr>
+                  <tr><th scope="row">Multi-factor sign-in (MFA)</th><td>Two-step sign-in is required for everyone</td></tr>
+                  <tr><th scope="row">Old sign-in methods (legacy authentication)</th><td>Old sign-in methods are blocked</td></tr>
+                  <tr><th scope="row">Shared mailbox sign-in</th><td>Shared mailboxes cannot be signed into directly</td></tr>
+                </tbody>
+              </table>
+              <p>The scan read these settings from Microsoft 365 on 2026-12-12. PCS shows each line as the scanner wrote it in its findings file.</p>
+            </div>
           </div>
         </figure>
       </div>

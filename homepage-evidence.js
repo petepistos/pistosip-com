@@ -3,7 +3,6 @@ const evidence = document.getElementById('homepage-evidence');
 const record = evidenceButton.closest('.record');
 const hero = record.closest('.hero-grid');
 
-evidenceButton.hidden = false;
 evidenceButton.addEventListener('click', () => {
   const opening = evidence.hidden;
   const oldTop = record.getBoundingClientRect().top;

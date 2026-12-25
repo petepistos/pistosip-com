@@ -203,25 +203,44 @@ html { scroll-padding-top: var(--site-header-height, 5.2rem); }
 .standalone-page h1 { margin-top: 0; font-size: clamp(2.3rem, 4vw, 3.6rem); }
 
 .assessment-preview { position: relative; }
-.assessment-evidence-button {
-  position: absolute;
-  top: 44.4%;
-  left: 35.9%;
-  width: max(8%, 24px);
-  height: max(7%, 18px);
-  transform: translate(-50%, -50%);
-  padding: 0;
-  border: 0;
-  border-radius: 3px;
-  background: transparent;
-  cursor: pointer;
-}
+/* The home page draws the sample control record as text, so the record stays sharp at every size. */
+.control-record { overflow: hidden; border-radius: .4rem; color: #14263b; background: #fdfcfa; font-size: .9rem; line-height: 1.42; }
+.control-head { display: grid; grid-template-columns: auto 1fr auto; gap: .2rem .95rem; align-items: start; padding: .8rem 1rem; border-left: 4px solid #b0853f; background: #f0e5cf; }
+.control-record p { margin: 0; color: #4a5a6b; }
+.control-head strong { color: #14263b; font-size: 1rem; line-height: 1.35; }
+.control-number { color: #4a5a6b; font: 700 .98rem ui-monospace, Consolas, monospace; line-height: 1.45; }
+.control-met { padding: .18rem .7rem; border-radius: 1rem; color: #fff; background: #17803d; font-size: .82rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+.control-record .control-score { padding: .8rem 1rem .3rem; color: #14263b; }
+.control-score span { display: inline-block; margin-right: .45rem; padding: .15rem .7rem; border-radius: 1rem; color: #fff; background: #1f3864; font-size: .82rem; font-weight: 700; text-transform: uppercase; }
+.control-body { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 1rem; padding: .3rem 1rem 1rem; }
+.control-record table { width: 100%; height: max-content; border-collapse: collapse; }
+.control-record th, .control-record td { padding: .55rem .5rem .55rem 0; border: 0; border-bottom: 1px solid #e3e5e8; background: none; color: #14263b; font-size: .9rem; text-align: left; vertical-align: top; }
+.control-record thead th, .control-rules h2 { color: #55646f; font: 650 .78rem/1.35 "Segoe UI", system-ui, sans-serif; letter-spacing: .03em; }
+.control-record tbody tr:last-child > * { border-bottom: 0; }
+.control-record td { white-space: nowrap; }
+.control-record b { color: #17803d; }
+.control-record small { display: block; color: #4a5a6b; font-size: .84rem; font-weight: 400; }
+.control-rules { padding-left: 1rem; border-left: 1px solid #e3e5e8; }
+.control-rules h2 { margin: .55rem 0 .5rem; }
+.control-rules h3 { margin: .5rem 0 .15rem; color: #14263b; font: 700 .84rem/1.4 "Segoe UI", system-ui, sans-serif; }
+.control-rules ul { margin: 0; padding: 0; list-style: none; }
+.control-rules li { margin: 0 0 .25rem; color: #1d4e9e; }
+.evidence-record { padding: 1rem 1.1rem; background: #fff; }
+.evidence-record .control-score { padding: 0 0 .7rem; }
+.evidence-record .control-score span { background: #1f7a45; }
+.evidence-record h2 { margin: 0 0 .25rem; color: #1f3864; font-size: 1.15rem; line-height: 1.3; letter-spacing: 0; }
+.evidence-record table { margin: .8rem 0; }
+.evidence-record th, .evidence-record td { padding: .5rem .65rem; }
+.evidence-record thead th { color: #fff; background: #1f3864; letter-spacing: 0; font-size: .84rem; }
+.evidence-record tbody th { width: 38%; color: #1f3864; }
+.evidence-record td { white-space: normal; }
+.evidence-record tbody tr:nth-child(even) > * { background: #f5f4ef; }
+.assessment-evidence-button { position: relative; padding: 0; border: 0; border-radius: 3px; color: #1d4ed8; background: none; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 .assessment-evidence-button:focus-visible { outline: 2px solid #244ea6; outline-offset: 2px; }
 .assessment-pointer {
   position: absolute;
-  top: 50%;
-  left: calc(100% + .25rem);
-  transform: translateY(-50%);
+  top: calc(100% + .1rem);
+  left: 0;
   border-radius: .25rem;
   padding: .18rem .32rem;
   background: #f4d18b;
@@ -238,6 +257,11 @@ html { scroll-padding-top: var(--site-header-height, 5.2rem); }
 @keyframes evidence-pointer-blink { 50% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) {
   .assessment-pointer { animation: none; }
+}
+
+@media (max-width: 34rem) {
+  .control-body { grid-template-columns: minmax(0, 1fr); }
+  .control-rules { padding: .3rem 0 0; border-left: 0; border-top: 1px solid #e3e5e8; }
 }
 
 @media (min-width: 64rem) {
