@@ -6,7 +6,7 @@
   <meta name="description" content="Pistos helps insurance agencies and aggregators prepare for NY DFS cybersecurity filings and answer carrier questionnaires with evidence.">
   <title>NY DFS and Carrier Questionnaires for Insurance Agencies | Pistos</title>
   <link rel="canonical" href="https://pistosip.com/insurance.html">
-  <link rel="stylesheet" href="styles.css?v=products">
+  <link rel="stylesheet" href="styles.css?v=insurance">
   <script src="navigation.js?v=products-menu" defer></script>
   <script src="screenshot-zoom.js?v=3d" defer></script>
 </head>
@@ -60,7 +60,6 @@
         <p>We help insurance agencies understand which NY DFS cybersecurity requirements apply, work with their IT providers on fixes, and gather the records that support their answers to carriers.</p>
         <div class="actions">
           <a class="button button-gold" href="https://bookings.cloud.microsoft/book/PistosInformationProtection@pistosip.com/">Bring us your carrier questionnaire</a>
-          <a class="button button-light" href="#carrier-example">See how to answer with evidence</a>
         </div>
       </div>
     </section>
@@ -79,96 +78,7 @@
       </div>
     </section>
 
-    <section class="section services" id="carrier-example" aria-labelledby="carrier-title">
-      <div class="wrap">
-        <h2 id="carrier-title">If yes, attach evidence.</h2>
-        <p class="example-intro">The carrier sends the questionnaire. PCS maps its two-step verification question to the corresponding control in the risk assessment. The assessment then points your team to the evidence or the fix.</p>
-        <div class="insurance-example-grid">
-          <figure class="example-card">
-            <figcaption>
-              <h3>1. The carrier sends a questionnaire</h3>
-              <p>This illustrative SIG Lite questionnaire shows five Identity and Access Management controls. Select the Two Step Verification link to see the corresponding PCS control.</p>
-            </figcaption>
-            <div class="questionnaire-scroll" tabindex="0" role="region" aria-label="Sample carrier questionnaire table">
-  <table class="questionnaire-table">
-    <caption>SIG Lite sample layout and wording</caption>
-    <thead><tr><th scope="col">No.</th><th scope="col">Question or request</th><th scope="col">Response</th><th scope="col">If no, explain</th><th scope="col">If yes, attach evidence</th></tr></thead>
-    <tbody>
-      <tr class="questionnaire-section"><th colspan="5" scope="rowgroup">Identity and Access Management</th></tr>
-      <tr>
-        <th scope="row">1</th>
-        <td><strong>Account provisioning</strong><br>Does a manager approve new accounts and their access before they are created?</td>
-        <td>Yes</td>
-        <td></td>
-        <td>Sample account approval</td>
-      </tr>
-      <tr class="questionnaire-mfa">
-        <th scope="row">2</th>
-        <td><strong>Two Step Verification</strong><br>Do you require multifactor authentication (MFA) for access to systems and applications that people can reach over the internet? If yes, attach evidence showing how MFA is configured.</td>
-        <td>Yes</td>
-        <td></td>
-        <td><a href="#pcs-mfa-control">View the mapped control in PCS</a></td>
-      </tr>
-      <tr>
-        <th scope="row">3</th>
-        <td><strong>Privileged access</strong><br>Do administrators use separate accounts for administrative work?</td>
-        <td>Yes</td>
-        <td></td>
-        <td>Sample administrator account inventory</td>
-      </tr>
-      <tr>
-        <th scope="row">4</th>
-        <td><strong>Periodic access reviews</strong><br>Do you review user access on a set schedule and document the results?</td>
-        <td>No</td>
-        <td>Reviews are informal. A documented schedule is planned.</td>
-        <td></td>
-      </tr>
-      <tr>
-        <th scope="row">5</th>
-        <td><strong>Account removal</strong><br>Do you disable accounts when employees leave and record when access was removed?</td>
-        <td>Yes</td>
-        <td></td>
-        <td>Sample offboarding record</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-          </figure>
-          <div class="insurance-evidence-stack">
-            <figure class="example-card" id="pcs-mfa-control" tabindex="-1">
-              <figcaption>
-                <h3>2. PCS maps the question to the risk assessment</h3>
-                <p>Control 6.3 covers multifactor authentication for externally exposed applications. The assessment marks the control <strong>Met</strong> and lists a <strong>Pass</strong> for Microsoft 365.</p>
-              </figcaption>
-              <a class="example-image screenshot-link" href="assets/pcs-control-6-3.webp">
-                <img src="assets/pcs-control-6-3.webp" width="824" height="374" alt="PCS risk assessment. Control 6.3, multifactor authentication for externally exposed applications, is marked Met. The Microsoft 365 row shows Pass and an Evidence link, and the record lists the NY DFS 500 and HIPAA requirements the control supports.">
-              </a>
-
-            </figure>
-            <figure class="example-card" id="microsoft-365-evidence" tabindex="-1">
-              <figcaption>
-                <h3>3a. If the control is met, review the evidence in PCS</h3>
-                <p>In this sample from December 12, the Microsoft 365 scan found that multifactor authentication is enforced for all users and that older sign-in methods are blocked.</p>
-              </figcaption>
-              <a class="example-image screenshot-link" href="assets/pcs-control-6-3-evidence.webp">
-                <img src="assets/pcs-control-6-3-evidence.webp" width="760" height="502" loading="lazy" alt="PCS evidence for Harbor Light Insurance Agency, a fictitious company. The Microsoft 365 scan passed. Multifactor authentication is enforced for all users, older sign-in methods are blocked, and no one can sign in to a shared mailbox directly.">
-              </a>
-
-            </figure>
-            <article class="example-card" id="mfa-fix-example" aria-labelledby="mfa-fix-title">
-              <p class="eyebrow">3b. If the control is not met</p>
-              <h3 id="mfa-fix-title">What if MFA isn’t enabled?</h3>
-              <p>PCS can write a repair script for your IT administrator. In this example, the script creates a Microsoft Entra Conditional Access policy in report-only mode. Your administrator reviews its effect before enabling it, then reruns the check and reviews the updated evidence in PCS.</p>
-              <a class="example-image screenshot-link" href="assets/m365-mfa-fix-example.png">
-                <img src="assets/m365-mfa-fix-example.png" width="760" height="661" loading="lazy" alt="Sample PowerShell fix that stages an MFA Conditional Access policy in report-only mode and excludes the emergency access account.">
-              </a>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="aggregator-title">
+    <section class="section services" aria-labelledby="aggregator-title">
       <div class="wrap work-grid">
         <div>
           <p class="eyebrow">For aggregators</p>
